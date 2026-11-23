@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.engmocktest.proficiency.pro",
+      "sha256_cert_fingerprints": [
+        "14:6D:E9:7F:02:CD:EA:9F:AE:A0:EC:3B:9C:5F:A7:28:B1:0F:70:92:5D:87:69:B8:26:0C:6D:E9:7F:02:CD:EA"
+      ]
+    }
+  }
+]
