@@ -83,14 +83,14 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onSelectModule('dashboard')}
               className="flex items-center gap-2.5 text-left group focus:outline-none"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-700 flex flex-col items-center justify-center text-white shadow-sm shadow-red-500/20 group-hover:scale-105 transition-transform leading-none">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 flex flex-col items-center justify-center text-white shadow-sm shadow-blue-600/25 group-hover:scale-105 transition-transform leading-none">
                 <span className="font-black text-[10px] tracking-tight">ENG</span>
                 <span className="font-black text-[9px] tracking-tight text-amber-200">MOCK</span>
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-bold text-stone-900 text-sm xl:text-base leading-tight tracking-tight">
-                    <span className="hidden xl:inline">English Proficiency Mock Test Pro (IELTS® Format)</span>
+                    <span className="hidden xl:inline">EngMock Pro — English Proficiency Mock Test</span>
                     <span className="xl:hidden">EngMock Pro</span>
                   </span>
                   <span className="px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase rounded bg-stone-100 text-stone-600 border border-stone-200">

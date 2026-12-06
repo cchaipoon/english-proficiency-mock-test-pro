@@ -1,6 +1,6 @@
 {
-  "name": "English Proficiency Mock Test Pro (IELTS® Format)",
-  "description": "Comprehensive English proficiency mock test suite (IELTS® format) with 1,000 practice sets (500 Academic & 500 General Training) covering Listening, Reading, Writing, and Speaking modules with real-time feedback and 100% free on-device unofficial 9-band practice rubric estimates.",
+  "name": "EngMock Pro — English Proficiency Mock Test",
+  "description": "Comprehensive English proficiency mock test platform with 1,000 original practice sets (500 Academic & 500 General Training) for self-study preparation for exams such as IELTS®, covering Listening, Reading, Writing, and Speaking modules with 100% free on-device unofficial 9-band practice rubric estimates.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -300,7 +300,7 @@ In conclusion, while the potential loss of spontaneous social cohesion represent
                 isGT ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
               }`}
             >
-              {isGT ? 'General Training Writing (IELTS® Format)' : 'Academic Writing (IELTS® Format)'}
+              {isGT ? 'General Training Writing Practice' : 'Academic Writing Practice'}
             </span>
             {onOpenExamSelector && (
               <button

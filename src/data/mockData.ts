@@ -28,7 +28,7 @@ Coordinator: You are most welcome, Julian. We look forward to seeing you on the 
       {
         id: 1,
         type: 'fill-blank',
-        prompt: 'Caller full surname: Sterling',
+        prompt: 'Caller first name (Surname: Sterling): _______',
         instruction: 'Write ONE WORD ONLY AND/OR A NUMBER for each answer.',
         correctAnswer: ['Julian', 'Julian Sterling'],
         explanation: 'The caller states his full name is Julian Sterling.',
@@ -360,7 +360,7 @@ In contemporary urban design, biophilic strategies extend far beyond mere orname
 Firstly, let us consider thermal regulation. Concrete and asphalt create what urban climatologists designate as the 'urban heat island effect', elevating central metropolitan temperatures by up to 4.5 degrees Celsius compared to surrounding countryside.
 Extensive green roofs—composed of sedum mats and drought-tolerant succulents—act as living thermal insulation, slashing building cooling costs by approximately 35 percent during summer peaks.
 Furthermore, green facades absorb particulate matter (specifically PM2.5 and PM10), which are responsible for chronic respiratory illnesses.
-On a neurological level, research conducted at the Melbourne Neuroscience Institute demonstrated that just 40 seconds of gazing at a vegetative canopy triggers a measurable decrease in salivary cortisol levels, indicative of reduced physiological stress.
+On a neurological level, research conducted at the Pacific Cognitive Research Center demonstrated that just 40 seconds of gazing at a vegetative canopy triggers a measurable decrease in salivary cortisol levels, indicative of reduced physiological stress.
 In office environments incorporating circadian biodynamic lighting and living moss walls, employee absenteeism dropped by 15 percent, while cognitive problem-solving metrics improved by 8 percent.
 However, developers frequently cite structural load capacity and sustained irrigation costs as major obstacles. Recent innovations in greywater recycling and lightweight volcanic substrate soils are overcoming these engineering hurdles, enabling cities from Singapore to Copenhagen to reimagine the urban skyline.`,
     questions: [
@@ -463,158 +463,158 @@ However, developers frequently cite structural load capacity and sustained irrig
 export const mockReadingPassages: ReadingPassage[] = [
   {
     id: 1,
-    title: 'The Evolution of Precision Mechanical Horology',
-    subtitle: 'From medieval weight-driven escapements to maritime navigational chronometers',
-    wordCount: 820,
+    title: 'The Architecture of Optical Lattice Atomic Clocks',
+    subtitle: 'How laser-trapped optical atoms and frequency combs are redefining timekeeping and geodesy',
+    wordCount: 548,
     paragraphs: [
       {
         id: 'A',
-        text: 'The measurement of time has occupied human ingenuity for millennia, yet the emergence of mechanical horology in thirteenth-century Western Europe marked a profound rupture with the natural rhythms of celestial observation. Prior to this epoch, water clocks (clepsydrae) and sundials had offered practical approximations of the solar day, but both suffered intrinsic vulnerabilities: sundials were neutralized by overcast skies and nocturnal darkness, whereas water clocks were vulnerable to freezing temperatures, evaporative variance, and orifice clogging.',
+        text: 'Since 1967, the International System of Units (SI) has anchored the definition of the second to the microwave resonance of cesium-133 atoms, oscillating at exactly 9,192,631,770 cycles per second. Although cesium fountain standards enabled global satellite navigation and synchronized telecommunications, their microwave frequency ceiling imposes an inherent limit on measurement resolution. In response, metrologists have developed optical lattice atomic clocks built around neutral strontium or ytterbium atoms, whose electronic transitions oscillate at over 400 trillion hertz—more than forty thousand times faster than cesium microwaves—dividing every second into correspondingly finer temporal intervals.',
       },
       {
         id: 'B',
-        text: 'The decisive breakthrough arrived with the verge-and-foliot escapement, an ingenious mechanism that converted continuous gravitational force—exerted by falling weights suspended from a hemp cord—into regular, oscillating ticks. The verge was a vertical spindle fitted with two small pallets that alternately engaged the teeth of an escape wheel, while the foliot—a horizontal crossbar bearing adjustable brass counterweights—regulated the cadence of oscillation through its rotational inertia. Despite its brilliance, the verge escapement was notoriously imprecise, losing or gaining up to thirty minutes each day, and lacking any capacity to register minutes or seconds.',
+        text: 'Harnessing such extreme frequencies requires suppressing thermal atomic motion, which would otherwise blur spectral readings through Doppler shifts. Inside an ultra-high-vacuum chamber, counter-propagating laser beams cool a cloud of several thousand strontium atoms to just a few microkelvins above absolute zero. Once slowed nearly to a standstill, the atoms are loaded into an optical lattice: a microscopic grid of standing light waves resembling an egg carton made of laser interference patterns. Holding thousands of atoms simultaneously allows researchers to average quantum measurements across the entire ensemble, sharply reducing statistical noise compared with single-ion clocks.',
       },
       {
         id: 'C',
-        text: 'It was not until the mid-seventeenth century that horology crossed the threshold into rigorous scientific instrumentation, spurred by the theoretical inquiries of Galileo Galilei and the practical craftsmanship of Dutch physicist Christiaan Huygens. In 1656, Huygens patented the pendulum clock, capitalizing on Galileo’s earlier observation that the period of a pendulum swing is nearly isochronous (independent of its amplitude for small angular displacements). The pendulum clock instantly compressed daily error margins from half an hour to under ten seconds, transforming clocks from prestige curiosities into indispensable laboratory tools for astronomical cartography.',
+        text: 'For decades, physicists worried that confining atoms inside intense laser light would distort their energy levels and ruin clock accuracy. That barrier fell with the discovery of the "magic wavelength"—a finely tuned laser color at which the light field shifts both the ground state and the excited clock state by the exact same amount. Because the two shifts cancel identically, the transition frequency between them remains undisturbed by the trapping beam. Operating at this magic wavelength lets an interrogation laser probe the locked atoms with extraordinary spectral purity.',
       },
       {
         id: 'D',
-        text: 'However, the pendulum’s reliance on gravitational equilibrium rendered it thoroughly unviable aboard swaying maritime vessels. As European maritime commerce expanded throughout the eighteenth century, catastrophic navigational disasters—such as the 1707 Scilly naval disaster wherein four British warships foundered with the loss of over 1,400 sailors—galvanized governments to seek an accurate solution to the longitude problem. While celestial navigation methods (such as lunar distances) were mathematically arduous and dependent on clear skies, calculating longitude mechanically required nothing more than comparing local solar noon with a sea clock keeping accurate Greenwich Mean Time (one hour equating to exactly 15 degrees of longitude).',
+        text: 'Even with a perfectly quiet optical pendulum, no conventional electronic circuit can directly count 400 trillion optical ticks per second. Bridging optical frequencies down to countable radio signals became practical only after the invention of the femtosecond optical frequency comb. Acting like a photonic gearbox with hundreds of thousands of evenly spaced spectral teeth, the frequency comb locks onto the optical clock laser and translates its ultra-fast oscillation into a stable, countable microwave pulse train without losing phase fidelity.',
       },
       {
         id: 'E',
-        text: 'To incentivize inventors, the British Parliament enacted the Longitude Act of 1714, offering an astronomical prize of £20,000—equivalent to millions in modern currency—to anyone who could determine longitude at sea to within half a degree. The challenge was universally deemed impossible by leading academics, including Sir Isaac Newton, who believed metal expansion in tropical heat and the corrosive sea air would inevitably distort any spring-driven mechanism. Defying the scientific consensus, a self-taught Yorkshire carpenter and clockmaker named John Harrison dedicated forty years of relentless experimentation to solving the dilemma.',
+        text: 'Modern optical lattice clocks have achieved fractional stabilities so refined that they would neither gain nor lose a single second over more than 15 billion years—longer than the estimated age of the universe. At this precision, time ceases to behave uniformly across a laboratory bench: Albert Einstein’s general relativity predicts that gravity slows time slightly closer to Earth’s center. Optical clocks can now detect gravitational redshift across elevation differences as small as one millimeter, inaugurating a discipline called chronometric geodesy, in which portable optical clocks map subterranean magma chambers, sea-level rise, and tectonic uplift.',
       },
       {
         id: 'F',
-        text: 'Harrison devised radical mechanical innovations, including the bimetallic strip—bonding brass and steel so differential thermal expansion compensated for temperature shifts—and caged roller bearings fabricated from lignum vitae, a naturally oily hardwood that required no lubricants. His masterpiece, the H4 marine chronometer completed in 1759, discarded cumbersome balance wheels in favor of a fast-beating balance spring enclosed within a pocket-watch chassis. During a grueling 81-day transatlantic voyage to Jamaica in 1761, the H4 lost merely 5.1 seconds, surpassing the Longitude Act’s most stringent accuracy threshold and ushering in the era of secure global seafaring.',
+        text: 'Because optical standards now surpass cesium fountains by roughly two orders of magnitude, international metrology committees have drafted a formal roadmap to redefine the SI second using optical transitions in the early 2030s. Before the transition is ratified, national laboratories must establish resilient fiber-optic and satellite comparison links across continents and verify continuous, automated uptime over months rather than hours. Once adopted, an optical second will underpin next-generation deep-space navigation, encrypted financial timing networks, and experimental tests of whether fundamental physical constants drift over cosmic timescales.',
       },
     ],
     questions: [
       {
         id: 1,
         type: 'true-false-not-given',
-        prompt: 'Water clocks provided consistent timekeeping in freezing winter temperatures.',
-        correctAnswer: 'False',
-        explanation: 'Paragraph A specifies that water clocks suffered from vulnerabilities including "freezing temperatures, evaporative variance, and orifice clogging."',
+        prompt: 'Optical transitions in strontium or ytterbium atoms oscillate at more than 400 trillion hertz.',
+        correctAnswer: 'True',
+        explanation: 'Paragraph A states that neutral strontium or ytterbium atoms have electronic transitions oscillating at over 400 trillion hertz.',
         targetParagraph: 'A',
       },
       {
         id: 2,
         type: 'true-false-not-given',
-        prompt: 'Early verge-and-foliot clocks could display hours, minutes, and seconds.',
+        prompt: 'Optical lattice clocks interrogate only a single isolated atom at a time to eliminate statistical noise.',
         correctAnswer: 'False',
-        explanation: 'Paragraph B explicitly states the verge escapement was imprecise and "lacking any capacity to register minutes or seconds."',
+        explanation: 'Paragraph B explains that optical lattices hold several thousand atoms simultaneously so measurements can be averaged across the ensemble, sharply reducing statistical noise compared with single-ion clocks.',
         targetParagraph: 'B',
       },
       {
         id: 3,
         type: 'true-false-not-given',
-        prompt: 'Christiaan Huygens was influenced by Galileo’s observations regarding pendulum isochronism.',
+        prompt: 'At the magic wavelength, the trapping laser shifts the ground and excited atomic states by identical amounts.',
         correctAnswer: 'True',
-        explanation: 'Paragraph C states Huygens patented the pendulum clock, "capitalizing on Galileo’s earlier observation that the period of a pendulum swing is nearly isochronous."',
+        explanation: 'Paragraph C describes the magic wavelength as a laser color at which the light field shifts both the ground state and the excited clock state by the exact same amount so the shifts cancel identically.',
         targetParagraph: 'C',
       },
       {
         id: 4,
         type: 'true-false-not-given',
-        prompt: 'The Scilly naval tragedy occurred because navigators lacked maps of the Atlantic Ocean.',
-        correctAnswer: 'Not Given',
-        explanation: 'Paragraph D mentions the 1707 Scilly naval disaster galvanized governments to solve longitude, but the text does not mention whether navigators lacked maps of the Atlantic Ocean.',
+        prompt: 'Standard silicon microchips can directly count optical clock ticks without optical conversion hardware.',
+        correctAnswer: 'False',
+        explanation: 'Paragraph D states that no conventional electronic circuit can directly count 400 trillion optical ticks per second, requiring a femtosecond optical frequency comb.',
         targetParagraph: 'D',
       },
       {
         id: 5,
         type: 'true-false-not-given',
-        prompt: 'Sir Isaac Newton was confident that a mechanical clock would eventually win the Longitude prize.',
-        correctAnswer: 'False',
-        explanation: 'Paragraph E states the challenge was deemed impossible by leading academics including Newton, who believed metal expansion and corrosive sea air would inevitably distort any spring-driven mechanism.',
+        prompt: 'Portable optical lattice clocks have already replaced all tide gauges along European coastlines.',
+        correctAnswer: 'Not Given',
+        explanation: 'Paragraph E mentions that chronometric geodesy can map sea-level rise using portable optical clocks, but does not say they have replaced all European tide gauges.',
         targetParagraph: 'E',
       },
       {
         id: 6,
         type: 'true-false-not-given',
-        prompt: 'Harrison used lignum vitae hardwood because its natural oil eliminated the need for artificial lubrication.',
+        prompt: 'International metrology bodies plan to transition the SI second to an optical standard during the early 2030s.',
         correctAnswer: 'True',
-        explanation: 'Paragraph F states he used "lignum vitae, a naturally oily hardwood that required no lubricants."',
+        explanation: 'Paragraph F notes that international metrology committees have drafted a formal roadmap to redefine the SI second using optical transitions in the early 2030s.',
         targetParagraph: 'F',
       },
       {
         id: 7,
         type: 'fill-blank',
-        prompt: 'One hour difference between local solar noon and Greenwich time corresponds to _______ degrees of longitude.',
+        prompt: 'Since _______, the SI second has been defined by the microwave resonance of cesium-133 atoms.',
         instruction: 'Write ONE NUMBER ONLY.',
-        correctAnswer: ['15'],
-        explanation: 'Paragraph D notes: "one hour equating to exactly 15 degrees of longitude."',
-        targetParagraph: 'D',
+        correctAnswer: ['1967'],
+        explanation: 'Paragraph A opens with: "Since 1967, the International System of Units (SI) has anchored the definition of the second to the microwave resonance of cesium-133 atoms."',
+        targetParagraph: 'A',
       },
       {
         id: 8,
         type: 'fill-blank',
-        prompt: 'The Longitude Act of 1714 offered a financial prize of £ _______',
-        instruction: 'Write ONE NUMBER ONLY.',
-        correctAnswer: ['20000', '20,000'],
-        explanation: 'Paragraph E states: "offering an astronomical prize of £20,000".',
-        targetParagraph: 'E',
+        prompt: 'Laser cooling lowers strontium atoms to a few _______ above absolute zero.',
+        instruction: 'Write ONE WORD ONLY.',
+        correctAnswer: ['microkelvins'],
+        explanation: 'Paragraph B states that laser beams cool the strontium cloud to just a few microkelvins above absolute zero.',
+        targetParagraph: 'B',
       },
       {
         id: 9,
         type: 'fill-blank',
-        prompt: 'Harrison’s H4 chronometer lost only _______ seconds during its 81-day voyage to Jamaica.',
+        prompt: 'Modern optical lattice clocks would neither gain nor lose one second over more than _______ billion years.',
         instruction: 'Write ONE NUMBER ONLY.',
-        correctAnswer: ['5.1'],
-        explanation: 'Paragraph F notes the H4 lost merely 5.1 seconds.',
-        targetParagraph: 'F',
+        correctAnswer: ['15'],
+        explanation: 'Paragraph E states they would neither gain nor lose a single second over more than 15 billion years.',
+        targetParagraph: 'E',
       },
       {
         id: 10,
         type: 'multiple-choice',
-        prompt: 'What was the primary limitation of the pendulum clock for maritime navigation?',
+        prompt: 'Why is the femtosecond optical frequency comb compared to a "photonic gearbox"?',
         options: [
-          { id: 'A', text: 'It required delicate glass that shattered in turbulent water' },
-          { id: 'B', text: 'Its reliance on gravitational equilibrium was disrupted by rolling ship movement' },
-          { id: 'C', text: 'It was too heavy to install on wooden merchant vessels' },
+          { id: 'A', text: 'It mechanically rotates mirrors inside the vacuum chamber' },
+          { id: 'B', text: 'It translates ultra-fast optical oscillations into countable microwave pulses' },
+          { id: 'C', text: 'It increases the thermal energy of trapped strontium atoms' },
         ],
         correctAnswer: 'B',
-        explanation: 'Paragraph D states: "the pendulum’s reliance on gravitational equilibrium rendered it thoroughly unviable aboard swaying maritime vessels."',
+        explanation: 'Paragraph D explains that the frequency comb translates the ultra-fast optical oscillation into a stable, countable microwave pulse train without losing phase fidelity.',
         targetParagraph: 'D',
       },
       {
         id: 11,
         type: 'multiple-choice',
-        prompt: 'How did Harrison’s bimetallic strip counteract temperature fluctuations?',
+        prompt: 'How small an elevation difference can optical lattice clocks detect through gravitational redshift?',
         options: [
-          { id: 'A', text: 'By circulating cooling seawater through brass coils' },
-          { id: 'B', text: 'By bonding metals with differential thermal expansion rates' },
-          { id: 'C', text: 'By insulating the balance spring with sheep fleece' },
+          { id: 'A', text: 'One millimeter' },
+          { id: 'B', text: 'Ten meters' },
+          { id: 'C', text: 'One kilometer' },
         ],
-        correctAnswer: 'B',
-        explanation: 'Paragraph F states: "bonding brass and steel so differential thermal expansion compensated for temperature shifts".',
-        targetParagraph: 'F',
+        correctAnswer: 'A',
+        explanation: 'Paragraph E states: "Optical clocks can now detect gravitational redshift across elevation differences as small as one millimeter."',
+        targetParagraph: 'E',
       },
       {
         id: 12,
         type: 'multiple-choice',
-        prompt: 'What was John Harrison’s original occupation before dedicating his life to chronometers?',
+        prompt: 'What prerequisite must national laboratories satisfy before the optical SI second is ratified?',
         options: [
-          { id: 'A', text: 'Astronomer Royal at Greenwich' },
-          { id: 'B', text: 'Yorkshire carpenter and clockmaker' },
-          { id: 'C', text: 'Naval artillery officer' },
+          { id: 'A', text: 'Eliminating all microwave communication satellites' },
+          { id: 'B', text: 'Building resilient cross-continental comparison links and proving months-long uptime' },
+          { id: 'C', text: 'Replacing strontium with radioactive uranium isotopes' },
         ],
         correctAnswer: 'B',
-        explanation: 'Paragraph E introduces him as "a self-taught Yorkshire carpenter and clockmaker".',
-        targetParagraph: 'E',
+        explanation: 'Paragraph F notes laboratories must establish resilient fiber-optic and satellite comparison links across continents and verify continuous, automated uptime over months.',
+        targetParagraph: 'F',
       },
       {
         id: 13,
         type: 'fill-blank',
-        prompt: 'Name of the decisive escapement that converted falling weight force into oscillating ticks: verge-and- _______',
+        prompt: 'Using portable optical clocks to measure elevation and subsurface mass changes is called chronometric _______',
         instruction: 'Write ONE WORD ONLY.',
-        correctAnswer: ['foliot'],
-        explanation: 'Paragraph B highlights the verge-and-foliot escapement.',
-        targetParagraph: 'B',
+        correctAnswer: ['geodesy'],
+        explanation: 'Paragraph E introduces the discipline called chronometric geodesy.',
+        targetParagraph: 'E',
       },
     ],
   },
@@ -638,7 +638,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       },
       {
         id: 'D',
-        text: 'Perhaps the most socially consequential finding concerns cognitive reserve—the brain’s resilience against neurological neuropathology. Pioneering longitudinal studies led by Dr. Ellen Bialystok at York University in Toronto revealed that lifelong bilingualism delays the clinical manifestation of Alzheimer’s disease and other forms of dementia by an average of 4.5 to 5 years compared to monolinguals. Crucially, post-mortem brain scans show that bilingual brains exhibit equal or even greater degrees of physical amyloid plaque accumulation and tau neurofibrillary tangles; nevertheless, their reinforced executive networks enable them to compensate and sustain normal cognitive function long after monolingual circuits collapse.',
+        text: 'Perhaps the most socially consequential finding concerns cognitive reserve—the brain’s resilience against neurological neuropathology. Pioneering longitudinal clinical studies across major North American university memory clinics revealed that lifelong bilingualism delays the clinical manifestation of Alzheimer’s disease and other forms of dementia by an average of 4.5 to 5 years compared to monolinguals. Crucially, post-mortem brain scans show that bilingual brains exhibit equal or even greater degrees of physical amyloid plaque accumulation and tau neurofibrillary tangles; nevertheless, their reinforced executive networks enable them to compensate and sustain normal cognitive function long after monolingual circuits collapse.',
       },
       {
         id: 'E',
@@ -681,9 +681,9 @@ export const mockReadingPassages: ReadingPassage[] = [
       {
         id: 18,
         type: 'true-false-not-given',
-        prompt: 'Dr. Ellen Bialystok conducted research using university funding from European grants.',
+        prompt: 'The longitudinal clinical studies in North American memory clinics were financed by European government grants.',
         correctAnswer: 'Not Given',
-        explanation: 'Paragraph D mentions Dr. Bialystok at York University in Toronto, but does not provide information about European grant funding.',
+        explanation: 'Paragraph D references longitudinal clinical studies across major North American university memory clinics, but does not provide information about European government grant funding.',
         targetParagraph: 'D',
       },
       {
@@ -784,7 +784,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       },
       {
         id: 'B',
-        text: 'Standard commercial multirotor drones have demonstrated severe limitations in dense woodland environments. Their rigid, unshielded propeller blades are prone to catastrophic entanglement when contacting twigs or hanging lianas. Furthermore, turbulent micro-drafts beneath the forest crown destabilize standard gyroscopic flight controllers. To overcome these constraints, bio-roboticists at the Swiss Federal Institute of Technology (EPFL) looked to nature’s master fliers: insects and avian raptors. By studying the collision tolerance of beetles and the folding wing kinematics of swifts, engineers have fabricated drones encapsulated within compliant, rotating carbon-fiber icosahedron cages.',
+        text: 'Standard commercial multirotor drones have demonstrated severe limitations in dense woodland environments. Their rigid, unshielded propeller blades are prone to catastrophic entanglement when contacting twigs or hanging lianas. Furthermore, turbulent micro-drafts beneath the forest crown destabilize standard gyroscopic flight controllers. To overcome these constraints, bio-roboticists at the Alpine Robotics Laboratory (ARL) looked to nature’s master fliers: insects and avian raptors. By studying the collision tolerance of beetles and the folding wing kinematics of swifts, engineers have fabricated drones encapsulated within compliant, rotating carbon-fiber icosahedron cages.',
       },
       {
         id: 'C',
@@ -843,7 +843,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       {
         id: 32,
         type: 'fill-blank',
-        prompt: 'EPFL engineers designed drones enclosed in rotating _______ icosahedron cages.',
+        prompt: 'ARL engineers designed drones enclosed in rotating _______ icosahedron cages.',
         instruction: 'Write NO MORE THAN TWO WORDS.',
         correctAnswer: ['carbon-fiber', 'carbon fiber'],
         explanation: 'Paragraph B references compliant, rotating carbon-fiber icosahedron cages.',
@@ -914,7 +914,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       {
         id: 39,
         type: 'multiple-choice',
-        prompt: 'Which creature’s folding wing kinematics inspired drone design at EPFL?',
+        prompt: 'Which creature’s folding wing kinematics inspired drone design at ARL?',
         options: [
           { id: 'A', text: 'Swifts' },
           { id: 'B', text: 'Hummingbirds' },
@@ -944,8 +944,8 @@ export const mockWritingTasks: WritingTask[] = [
     type: 'academic_task1_chart',
     prompt: `The chart below illustrates the proportion of total electricity generated from renewable energy sources (wind, solar, and hydroelectricity) in five European countries between 2015 and 2025.
 
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-Write at least 150 words.`,
+Summarize the chart by highlighting the main trends, key figures, and notable comparisons across the data.
+Minimum length: 150 words.`,
     minimumWords: 150,
     recommendedMinutes: 20,
     chartData: {
@@ -975,9 +975,9 @@ Write at least 150 words.`,
 
 Some people believe that this trend erodes workplace collaboration and organizational culture, while others argue that it significantly enhances employee well-being, productivity, and work-life balance.
 
-Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+Discuss both views and give your own opinion. Support your argument with clear reasoning and specific examples drawn from your reading, study, or everyday experience.
 
-Write at least 250 words.`,
+Minimum length: 250 words.`,
     minimumWords: 250,
     recommendedMinutes: 40,
   },

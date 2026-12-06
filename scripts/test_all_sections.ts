@@ -195,15 +195,20 @@ Liam: Thanks Professor Harrison.`;
     );
   }
 
-  // Test IELTS Pre-Listening Instructions generator (Section 1 overview + Section 2-4 section cue)
+  // Test Original Pre-Listening Instructions generator (Section 1 overview + Section 2-4 section cue)
   const sec1Instr = buildSectionInstructionLines({
     id: 1,
     title: 'Section 1',
     context: 'A conversation between a student and an accommodation officer',
     questions: [{ id: 1 }, { id: 10 }],
   });
-  if (sec1Instr.length !== 2 || !sec1Instr[0].isInstruction || !/four sections/i.test(sec1Instr[0].text)) {
-    stats.errors.push('buildSectionInstructionLines Section 1 missing IELTS overview instructions');
+  if (
+    sec1Instr.length !== 2 ||
+    !sec1Instr[0].isInstruction ||
+    sec1Instr[0].speaker !== 'Practice Announcer' ||
+    !/four-part/i.test(sec1Instr[0].text)
+  ) {
+    stats.errors.push('buildSectionInstructionLines Section 1 missing original four-part overview or Practice Announcer label');
   }
   const sec3Instr = buildSectionInstructionLines({
     id: 3,
@@ -211,8 +216,13 @@ Liam: Thanks Professor Harrison.`;
     context: 'Two students discussing a research project',
     questions: [{ id: 21 }, { id: 30 }],
   });
-  if (sec3Instr.length !== 1 || !/Section 3/i.test(sec3Instr[0].text) || !/21 to 30/.test(sec3Instr[0].text)) {
-    stats.errors.push('buildSectionInstructionLines Section 3 missing section number or question range');
+  if (
+    sec3Instr.length !== 1 ||
+    sec3Instr[0].speaker !== 'Practice Announcer' ||
+    !/Section 3/i.test(sec3Instr[0].text) ||
+    !/21 through 30/.test(sec3Instr[0].text)
+  ) {
+    stats.errors.push('buildSectionInstructionLines Section 3 missing section number, Practice Announcer label, or "21 through 30" range');
   }
 
   // Test natural voice ranking (Neural/Natural > Legacy robotic en-AU > eSpeak)
@@ -831,6 +841,80 @@ In conclusion, while maintaining organizational culture requires deliberate effo
       stats.errors.push(`${label} still contains inaccurate "AI evaluations" / "AI-assisted" wording`);
     }
   }
+
+  // 5j. Trademark, Copyright Originality, Proprietary Descriptor & Anti-Verbatim Guards
+  const indexHtmlSource = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf-8');
+  const titleMatch = indexHtmlSource.match(/<title>([\s\S]*?)<\/title>/i);
+  if (!titleMatch || /ielts/i.test(titleMatch[1])) {
+    stats.errors.push(`index.html <title> must not contain "IELTS": got "${titleMatch?.[1] || ''}"`);
+  }
+  const metadataJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'metadata.json'), 'utf-8'));
+  if (typeof metadataJson.name !== 'string' || /ielts/i.test(metadataJson.name)) {
+    stats.errors.push(`metadata.json name must not contain "IELTS": got "${metadataJson.name}"`);
+  }
+  const viteConfigSource = fs.readFileSync(path.join(process.cwd(), 'vite.config.ts'), 'utf-8');
+  const manifestNameMatch = viteConfigSource.match(/manifest:\s*\{[\s\S]*?\bname:\s*['"]([^'"]+)['"]/);
+  if (!manifestNameMatch || /ielts/i.test(manifestNameMatch[1])) {
+    stats.errors.push(`vite.config.ts manifest name must not contain "IELTS": got "${manifestNameMatch?.[1] || ''}"`);
+  }
+
+  // Verify zero verbatim official listening/writing boilerplate strings across engine, UI, and datasets
+  const antiVerbatimFiles = [
+    'src/utils/listeningSpeechEngine.ts',
+    'src/components/ListeningModule.tsx',
+    'src/data/mockData.ts',
+    'src/data/examSetsData.ts',
+    'src/data/generalTrainingSetsData.ts',
+  ];
+  const forbiddenVerbatimPhrases = [
+    'You will hear a number of different recordings',
+    'Now turn to Section',
+    'First, you have some time to look at questions',
+    'Summarise the information by selecting and reporting the main features',
+    'Give reasons for your answer and include any relevant examples from your own knowledge or experience',
+    'You do NOT need to write any addresses',
+  ];
+  for (const relFile of antiVerbatimFiles) {
+    const srcText = fs.readFileSync(path.join(process.cwd(), relFile), 'utf-8');
+    for (const phrase of forbiddenVerbatimPhrases) {
+      if (srcText.includes(phrase)) {
+        stats.errors.push(`Anti-verbatim guard failed: "${phrase}" found in ${relFile}`);
+      }
+    }
+  }
+
+  // Verify zero proprietary IELTS band descriptor titles in ieltsScoring.ts
+  const scoringSource = fs.readFileSync(path.join(process.cwd(), 'src/utils/ieltsScoring.ts'), 'utf-8');
+  const proprietaryDescriptors = [
+    'Expert User',
+    'Good User',
+    'Competent User',
+    'Modest User',
+    'Intermittent User',
+  ];
+  for (const desc of proprietaryDescriptors) {
+    if (scoringSource.includes(desc)) {
+      stats.errors.push(`Proprietary descriptor "${desc}" still present in src/utils/ieltsScoring.ts`);
+    }
+  }
+
+  // Verify current trademark legal owners and official link in examCatalogConfig.ts
+  const catalogConfigSource = fs.readFileSync(
+    path.join(process.cwd(), 'src/config/examCatalogConfig.ts'),
+    'utf-8'
+  );
+  const requiredLegalTokens = [
+    'Cambridge University Press & Assessment',
+    'British Council',
+    'IDP: IELTS Australia',
+    'ielts.org',
+  ];
+  for (const token of requiredLegalTokens) {
+    if (!catalogConfigSource.includes(token)) {
+      stats.errors.push(`src/config/examCatalogConfig.ts missing required legal notice token: "${token}"`);
+    }
+  }
+
   // GitHub Actions CI safety check: must not unconditionally fail when package-lock.json is absent
   const workflowSource = fs.readFileSync(
     path.join(process.cwd(), '.github/workflows/deploy-github-pages.yml'),

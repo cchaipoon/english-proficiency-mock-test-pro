@@ -781,7 +781,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 space-y-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <span className="text-center sm:text-left font-medium text-stone-700">
-              English Proficiency Mock Test Pro (IELTS® Format) • {TOTAL_SET_COUNT.toLocaleString()} Practice Sets ({ACADEMIC_SET_COUNT} Academic &amp; {GT_SET_COUNT} General Training) • Standardized 9-Band Rubric
+              EngMock Pro — English Proficiency Mock Test • {TOTAL_SET_COUNT.toLocaleString()} Practice Sets ({ACADEMIC_SET_COUNT} Academic &amp; {GT_SET_COUNT} General Training) • Standardized 9-Band Rubric
             </span>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
@@ -823,7 +823,16 @@ export default function App() {
             </div>
           </div>
           <div className="pt-2.5 border-t border-stone-100 text-[11px] leading-relaxed text-stone-500 text-center sm:text-left">
-            {LEGAL_DISCLAIMER_TEXT}
+            {LEGAL_DISCLAIMER_TEXT.replace('https://www.ielts.org.', '')}
+            <a
+              href="https://www.ielts.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 hover:text-blue-900 underline font-medium"
+            >
+              https://www.ielts.org
+            </a>
+            .
           </div>
         </div>
       </footer>

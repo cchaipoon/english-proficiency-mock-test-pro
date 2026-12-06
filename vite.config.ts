@@ -100,11 +100,11 @@ export default defineConfig(async () => {
           includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg', 'pwa-*.png'],
           manifest: {
             id: basePath,
-            name: 'English Proficiency Mock Test Pro (IELTS® Format)',
+            name: 'EngMock Pro — English Proficiency Mock Test',
             short_name: 'EngMock Pro',
             description:
-              'Comprehensive English proficiency mock test suite (IELTS® format) with 1,000 practice sets (500 Academic & 500 General Training) covering Listening, Reading, Writing, and Speaking modules with 100% free on-device 9-band practice rubric estimates.',
-            theme_color: '#dc2626',
+              'Comprehensive English proficiency mock test platform with 1,000 original practice sets (500 Academic & 500 General Training) for self-study preparation for exams such as IELTS®, covering Listening, Reading, Writing, and Speaking modules with 100% free on-device 9-band practice rubric estimates.',
+            theme_color: '#1d4ed8',
             background_color: '#1c1917',
             display: 'standalone',
             orientation: 'portrait-primary',

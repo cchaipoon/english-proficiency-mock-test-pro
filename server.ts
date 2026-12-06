@@ -147,13 +147,13 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-// Privacy Policy Page (Required for Apple App Store & Google Play Store listings)
+// Privacy Policy Page
 app.get('/privacy', (req, res) => {
   if (req.accepts(['html', 'json']) === 'json') {
     return res.json({
-      appName: 'English Proficiency Mock Test Pro (IELTS® Format)',
+      appName: 'EngMock Pro — English Proficiency Mock Test',
       shortName: 'EngMock Pro',
-      lastUpdated: '2026-11-23',
+      lastUpdated: '2026-12-05',
       dataStorage: 'All practice answers, essays, band estimates, and history logs are stored locally in your browser via localStorage.',
       microphoneUsage: 'Microphone access is optional and used strictly on-device for Speaking practice speech-to-text transcription. Audio streams are never uploaded or stored on any server.',
       localEvaluation: 'All Listening, Reading, Writing, and Speaking evaluations run 100% locally on your device using a free on-device rubric engine with zero external API calls.',
@@ -166,23 +166,23 @@ app.get('/privacy', (req, res) => {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy - English Proficiency Mock Test Pro (IELTS® Format)</title>
+  <title>Privacy Policy — EngMock Pro — English Proficiency Mock Test</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f4; color: #1c1917; margin: 0; padding: 2rem 1rem; line-height: 1.65; }
     .card { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     h1 { margin-top: 0; font-size: 1.6rem; color: #1c1917; }
     h2 { font-size: 1.1rem; margin-top: 1.5rem; color: #292524; }
-    .badge { display: inline-block; background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; }
     .disclaimer { margin-top: 1.75rem; padding: 1rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; font-size: 0.85rem; color: #57534e; }
-    a { color: #dc2626; font-weight: 600; text-decoration: none; }
+    a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="card">
     <span class="badge">EngMock Pro • Privacy Policy</span>
-    <h1>Privacy Policy — English Proficiency Mock Test Pro (IELTS® Format)</h1>
-    <p><strong>Effective Date:</strong> November 23, 2026</p>
+    <h1>Privacy Policy — EngMock Pro — English Proficiency Mock Test</h1>
+    <p><strong>Effective Date:</strong> December 5, 2026</p>
     <h2>1. Local On-Device Storage</h2>
     <p>Practice test answers, drafted essays, target scores, and progress history are stored exclusively on your device using browser <code>localStorage</code>. We do not collect, sell, rent, or transmit personal user data.</p>
     <h2>2. Microphone &amp; Speech Recognition</h2>
@@ -192,7 +192,7 @@ app.get('/privacy', (req, res) => {
     <h2>4. Portable Backups &amp; Data Deletion</h2>
     <p>You can export or restore your local progress as a portable JSON file at any time, or clear your saved responses, scores, or attempt history using the in-app Reset Section or Clear History controls, or by clearing your browser storage.</p>
     <div class="disclaimer">${escapeHtmlAttr(LEGAL_DISCLAIMER_TEXT)}</div>
-    <p style="margin-top: 1.5rem;"><a href="/">&larr; Return to English Proficiency Mock Test Pro</a> &nbsp;|&nbsp; <a href="/terms">Terms of Use</a> &nbsp;|&nbsp; <a href="/support">Support &amp; Help</a></p>
+    <p style="margin-top: 1.5rem;"><a href="/">&larr; Return to EngMock Pro</a> &nbsp;|&nbsp; <a href="/terms">Terms of Use</a> &nbsp;|&nbsp; <a href="/support">Support &amp; Help</a></p>
   </div>
 </body>
 </html>`);
@@ -202,15 +202,15 @@ app.get('/privacy', (req, res) => {
 app.get('/terms', (req, res) => {
   if (req.accepts(['html', 'json']) === 'json') {
     return res.json({
-      appName: 'English Proficiency Mock Test Pro (IELTS® Format)',
+      appName: 'EngMock Pro — English Proficiency Mock Test',
       shortName: 'EngMock Pro',
-      lastUpdated: '2026-11-23',
+      lastUpdated: '2026-12-05',
       catalogSize: {
         total: TOTAL_SET_COUNT,
         academic: ACADEMIC_SET_COUNT,
         generalTraining: GT_SET_COUNT,
       },
-      permittedUse: 'Free personal exam preparation, classroom study, and non-commercial tutoring. Practice materials and unofficial scores may not be misrepresented as official IELTS® test papers or score reports.',
+      permittedUse: 'Free personal exam preparation, classroom study, and non-commercial tutoring. Practice materials and unofficial scores may not be misrepresented as official IELTS® test papers or official Test Report Forms (TRFs).',
       voluntarySupport: 'Optional tips via Buy Me a Coffee are voluntary, processed solely by Buy Me a Coffee, generally non-refundable, and do not gate any app features.',
       disclaimer: LEGAL_DISCLAIMER_TEXT,
     });
@@ -235,7 +235,7 @@ app.get('/support', (req, res) => {
   );
   if (req.accepts(['html', 'json']) === 'json') {
     return res.json({
-      appName: 'English Proficiency Mock Test Pro (IELTS® Format)',
+      appName: 'EngMock Pro — English Proficiency Mock Test',
       shortName: 'EngMock Pro',
       packageId: 'com.engmocktest.proficiency.pro',
       cost: '100% Free — No subscriptions, no accounts, and zero external API fees.',
@@ -255,7 +255,7 @@ app.get('/support', (req, res) => {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support - English Proficiency Mock Test Pro (IELTS® Format)</title>
+  <title>Support — EngMock Pro — English Proficiency Mock Test</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f4; color: #1c1917; margin: 0; padding: 2rem 1rem; line-height: 1.65; }
     .card { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
@@ -269,18 +269,18 @@ app.get('/support', (req, res) => {
     .bmc-btn { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; padding: 0.65rem 1.15rem; border-radius: 10px; background: #FFDD00; color: #1c1917 !important; border: 1px solid #eab308; font-weight: 700; font-size: 0.9rem; text-decoration: none !important; }
     .bmc-btn:hover { background: #f2d100; }
     .disclaimer { margin-top: 1.75rem; padding: 1rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; font-size: 0.85rem; color: #57534e; }
-    a { color: #dc2626; font-weight: 600; text-decoration: none; }
+    a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="card">
     <span class="badge">EngMock Pro • Support Center</span>
-    <h1>Support — English Proficiency Mock Test Pro (IELTS® Format)</h1>
-    <p>English Proficiency Mock Test Pro is 100% free to use with all ${TOTAL_SET_COUNT.toLocaleString()} practice sets (${ACADEMIC_SET_COUNT} Academic &amp; ${GT_SET_COUNT} General Training) and on-device band scoring built in—no sign-up, subscription, or paid API keys required.</p>
+    <h1>Support — EngMock Pro — English Proficiency Mock Test</h1>
+    <p>EngMock Pro is 100% free to use with all ${TOTAL_SET_COUNT.toLocaleString()} original practice sets (${ACADEMIC_SET_COUNT} Academic &amp; ${GT_SET_COUNT} General Training) and on-device band scoring built in—no sign-up, subscription, or paid API keys required.</p>
     <h2>Frequently Asked Questions</h2>
     <ul>
-      <li><strong>Listening Instructions &amp; Natural Speaker Accents:</strong> Every Listening section begins with realistic IELTS®-format pre-listening instructions and prioritizes your device&rsquo;s most natural voices. Switch between Mixed, British, American, or Australian speakers inside the audio bar.</li>
+      <li><strong>Listening Instructions &amp; Natural Speaker Accents:</strong> Every Listening section begins with spoken Practice Announcer instructions and prioritizes your device&rsquo;s most natural voices. Switch between Mixed, British, American, or Australian speakers inside the audio bar.</li>
       <li><strong>Speaking Microphone Access:</strong> Allow microphone permissions when prompted by your browser. If your browser does not support Web Speech API dictation, you can type your response directly into the transcript box for instant evaluation.</li>
       <li><strong>Free On-Device Band Estimates:</strong> Writing and Speaking evaluations run 100% locally in your browser using our standardized 9-band rubric engine, so they work offline and never incur API charges.</li>
       <li><strong>Portable Progress Backups &amp; PWA Install:</strong> Export or import your local progress anytime as JSON from the Progress Dashboard, or install as a free Progressive Web App (PWA) at $0 cost.</li>
@@ -291,7 +291,7 @@ app.get('/support', (req, res) => {
       <a class="bmc-btn" href="${escapeHtmlAttr(bmcUrl)}" target="_blank" rel="noopener noreferrer">&#9749; Buy Me a Coffee</a>
     </div>
     <div class="disclaimer">${escapeHtmlAttr(LEGAL_DISCLAIMER_TEXT)}</div>
-    <p style="margin-top: 1.5rem;"><a href="/">&larr; Return to English Proficiency Mock Test Pro</a> &nbsp;|&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms">Terms of Use</a></p>
+    <p style="margin-top: 1.5rem;"><a href="/">&larr; Return to EngMock Pro</a> &nbsp;|&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms">Terms of Use</a></p>
   </div>
 </body>
 </html>`);
@@ -300,9 +300,9 @@ app.get('/support', (req, res) => {
 // App Deployment Status - Live Manifest & Package Status
 app.get('/api/deploy/status', (req, res) => {
   res.json({
-    appName: 'English Proficiency Mock Test Pro (IELTS® Format)',
+    appName: 'EngMock Pro — English Proficiency Mock Test',
     shortName: 'EngMock Pro',
-    version: '2.0.0',
+    version: '2.1.0',
     catalog: {
       totalSets: TOTAL_SET_COUNT,
       academicSets: ACADEMIC_SET_COUNT,
@@ -556,7 +556,7 @@ export class ErrorOverlay extends HTMLElement {}
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`English Proficiency Mock Test Pro (IELTS® Format) server running on http://localhost:${PORT}`);
+    console.log(`EngMock Pro — English Proficiency Mock Test server running on http://localhost:${PORT}`);
   });
 }
 

@@ -12,7 +12,7 @@ function makePngChunk(type, data) {
   return Buffer.concat([len, payload, crc]);
 }
 
-// Clean 5x7 pixel bitmap font for "ENG MOCK" and "200 SETS • PRO"
+// Clean 5x7 pixel bitmap font for "ENG MOCK" and "1000 SETS • PRO"
 const FONT_5X7 = {
   E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
   N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
@@ -25,6 +25,7 @@ const FONT_5X7 = {
   T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
   P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
   R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
   '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
   '0': ['01110', '10011', '10101', '10101', '11001', '10001', '01110'],
   '•': ['00000', '00000', '00100', '01110', '00100', '00000', '00000'],
@@ -110,11 +111,11 @@ function renderEngMockIcon(width, height, isMaskable = false) {
         continue;
       }
 
-      // Base gradient: Crimson Red (#ef4444 to #991b1b)
+      // Base gradient: Royal Indigo (#2563eb to #1e3a8a)
       const gradProgress = (x + y) / (width + height);
-      let r = Math.round(239 - gradProgress * (239 - 153));
-      let g = Math.round(68 - gradProgress * (68 - 27));
-      let b = Math.round(68 - gradProgress * (68 - 27));
+      let r = Math.round(37 - gradProgress * (37 - 30));
+      let g = Math.round(99 - gradProgress * (99 - 58));
+      let b = Math.round(235 - gradProgress * (235 - 138));
 
       // Draw stylized academic cap emblem in upper center
       const capScale = isMaskable ? 0.58 : 0.72;
@@ -140,9 +141,9 @@ function renderEngMockIcon(width, height, isMaskable = false) {
         b = 8;
       }
 
-      // Dark Pill Badge Background for "200 SETS • PRO"
+      // Dark Pill Badge Background for "1000 SETS • PRO"
       const pillY = cy + height * (isMaskable ? 0.24 : 0.28);
-      const pillHalfW = width * (isMaskable ? 0.27 : 0.31);
+      const pillHalfW = width * (isMaskable ? 0.29 : 0.33);
       const pillHalfH = height * (isMaskable ? 0.05 : 0.058);
       const pdx = Math.max(0, Math.abs(x - cx) - (pillHalfW - pillHalfH));
       const pdy = Math.abs(y - pillY);
@@ -183,14 +184,14 @@ function renderEngMockIcon(width, height, isMaskable = false) {
     255
   );
 
-  // Render "200 SETS • PRO" gold pill text on icons large enough to read cleanly
+  // Render "1000 SETS • PRO" gold pill text on icons large enough to read cleanly
   if (width >= 180) {
-    const subScale = Math.max(1, Math.floor((width * (isMaskable ? 0.44 : 0.52)) / 74));
+    const subScale = Math.max(1, Math.floor((width * (isMaskable ? 0.48 : 0.56)) / 82));
     drawBitmapText(
       rawData,
       width,
       height,
-      '200 SETS • PRO',
+      '1000 SETS • PRO',
       cx,
       cy + height * (isMaskable ? 0.24 : 0.28),
       subScale,
@@ -244,7 +245,7 @@ fs.writeFileSync(path.join(publicDir, 'apple-touch-icon.png'), pngApple);
 const png64 = renderEngMockIcon(64, 64, false);
 fs.writeFileSync(path.join(publicDir, 'favicon.ico'), png64);
 
-console.log('✅ Generated all EngMock Pro ("ENG MOCK" / "200 SETS • PRO") PWA and App Store icons in /public:');
+console.log('✅ Generated all EngMock Pro ("ENG MOCK" / "1000 SETS • PRO") Royal Indigo PWA icons in /public:');
 console.log(' - pwa-192x192.png');
 console.log(' - pwa-512x512.png');
 console.log(' - pwa-maskable-512x512.png');

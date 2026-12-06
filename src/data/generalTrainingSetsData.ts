@@ -538,7 +538,7 @@ Liam O'Connor`,
 
 I am writing to formally commend the extraordinary professionalism and compassion displayed by one of your ground operations staff members, Ms. Rachel Adams, during a severe weather disruption on Thursday, September 4th.
 
-I was traveling as a passenger on Flight BA-442 scheduled to depart from London Heathrow to Edinburgh at 14:15. Due to heavy coastal storms, our departure suffered an unexpected four-hour delay at the boarding gate, causing understandable anxiety among passengers with tight onward connections. Throughout the entire wait, Ms. Adams remained remarkably calm, courteous, and proactive. She personally arranged complimentary bottled water, juice boxes, and snacks for families with young children, helped elderly travelers rebook missed connecting trains, and delivered honest, reassuring updates over the public address system every thirty minutes.
+I was traveling as a passenger on Flight NS-442 scheduled to depart from Northgate International Airport to Edinburgh at 14:15. Due to heavy coastal storms, our departure suffered an unexpected four-hour delay at the boarding gate, causing understandable anxiety among passengers with tight onward connections. Throughout the entire wait, Ms. Adams remained remarkably calm, courteous, and proactive. She personally arranged complimentary bottled water, juice boxes, and snacks for families with young children, helped elderly travelers rebook missed connecting trains, and delivered honest, reassuring updates over the public address system every thirty minutes.
 
 Her attentiveness completely diffused tension in the departure lounge and turned a frustrating ordeal into a well-managed experience. I sincerely hope your management team recognizes Ms. Adams for representing your airline with such admirable dedication and grace.
 
@@ -1598,10 +1598,9 @@ Every employee is entitled to five paid development days per calendar year to at
 In your letter:
 ${spec.letterBullets.map((b) => `• ${b}`).join('\n')}
 
-Write at least 150 words.
-You do NOT need to write any addresses.
-Begin your letter as follows:
-Dear ...`,
+Minimum length: 150 words.
+Postal addresses are not required.
+Open your message with a suitable greeting (for example, "Dear ...").`,
       minimumWords: 150,
       recommendedMinutes: 20,
       letterBulletPoints: spec.letterBullets,
@@ -1614,9 +1613,9 @@ Dear ...`,
       type: 'general_task2_essay',
       prompt: `${spec.w2Prompt}
 
-Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+Support your argument with clear reasoning and specific examples drawn from your reading, study, or everyday experience.
 
-Write at least 250 words.`,
+Minimum length: 250 words.`,
       minimumWords: 250,
       recommendedMinutes: 40,
     },

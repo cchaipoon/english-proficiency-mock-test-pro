@@ -181,7 +181,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
     [rankedVoices]
   );
 
-  // Build authentic IELTS pre-listening announcer instruction lines for this section
+  // Build pre-listening Practice Announcer instruction lines for this section
   const instructionLines = useMemo(
     () => buildSectionInstructionLines(currentSection),
     [currentSection]
@@ -192,7 +192,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
     return parseTranscriptDialogue(currentSection.audioTranscript);
   }, [currentSection.audioTranscript]);
 
-  // Combined playback sequence: IELTS Listening Instructions first (when enabled), then dialogue
+  // Combined playback sequence: Spoken Instructions first (when enabled), then dialogue
   const playbackLines: DialogueLine[] = useMemo(() => {
     if (includeSpokenInstructions) {
       return [...instructionLines, ...parsedDialogue.lines];
@@ -224,7 +224,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
     });
   }, [playbackLines, effectiveTotalDuration]);
 
-  // Dedicated Test Announcer voice configuration
+  // Dedicated Practice Announcer voice configuration
   const announcerConfig = useMemo(() => {
     return selectAnnouncerVoiceConfig(
       availableVoices,
@@ -342,7 +342,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
 
     const sampleSentence =
       speakerKey === 'announcer'
-        ? 'You will hear a number of different recordings, and you will have to answer questions on what you hear.'
+        ? 'Welcome to your English listening practice session. Take a moment to preview the upcoming questions before the audio starts.'
         : `Hello, I am speaking with a ${cfg.accentLabel} accent for this listening section.`;
 
     const utterance = new SpeechSynthesisUtterance(sampleSentence);
@@ -358,7 +358,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
     window.speechSynthesis.speak(utterance);
   };
 
-  // Play audio sequentially: IELTS Test Announcer instructions first, then natural multi-speaker dialogue
+  // Play audio sequentially: Practice Announcer instructions first, then natural multi-speaker dialogue
   const playAudio = (startLineIndex?: number) => {
     stopAudio();
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -454,7 +454,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
               }
             }, Math.round(180 / playbackSpeedRef.current));
           } else {
-            // Longer natural pause after Test Announcer instructions before speakers begin
+            // Longer natural pause after Practice Announcer instructions before speakers begin
             const nextLine = playbackLines[lineIdx + 1];
             const transitionPauseMs =
               line.isInstruction && nextLine && !nextLine.isInstruction
@@ -592,8 +592,8 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
       <div className="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 text-xs font-bold rounded bg-red-100 text-red-700">
-              Listening Practice (IELTS® Format)
+            <span className="px-2 py-0.5 text-xs font-bold rounded bg-blue-100 text-blue-800">
+              Listening Practice
             </span>
             {onOpenExamSelector && (
               <button
@@ -672,14 +672,14 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
         </div>
       </div>
 
-      {/* IELTS Listening Test Information Instructions (Always shown at start of test & spoken first) */}
+      {/* Listening Test Information Instructions (Always shown at start of test & spoken first) */}
       <section
         aria-labelledby="listening-instructions-heading"
         className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden"
       >
         <div className="px-5 py-3.5 bg-stone-50 border-b border-stone-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-red-700 shrink-0">
+            <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 shrink-0">
               <Info className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
@@ -687,10 +687,10 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
                 id="listening-instructions-heading"
                 className="text-sm font-bold text-stone-900"
               >
-                Listening Test Instructions — Section {currentSection.id} (Questions {firstSectionQ}–{lastSectionQ})
+                Listening Practice Instructions — Section {currentSection.id} (Questions {firstSectionQ}–{lastSectionQ})
               </h2>
               <p className="text-[11px] text-stone-500">
-                Read the instructions before pressing Play. The Test Announcer reads these instructions at the start of every recording.
+                Read the instructions before pressing Play. The Practice Announcer reads these instructions at the start of every recording.
               </p>
             </div>
           </div>
@@ -735,7 +735,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
             <div className="p-3.5 rounded-xl bg-stone-50/70 border border-stone-200 text-xs text-stone-700 leading-relaxed space-y-1.5">
               {instructionLines.map((line) => (
                 <p key={line.id}>
-                  <span className="font-semibold text-stone-900">Test Announcer: </span>
+                  <span className="font-semibold text-stone-900">Practice Announcer: </span>
                   <span>&ldquo;{line.text}&rdquo;</span>
                 </p>
               ))}
@@ -769,7 +769,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
               type="button"
               onClick={handleTogglePlay}
               className="w-12 h-12 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition-transform active:scale-95 cursor-pointer shadow-md shadow-red-600/30 shrink-0"
-              title={isPlaying ? 'Pause Audio' : 'Play Audio (Starts with IELTS Instructions)'}
+              title={isPlaying ? 'Pause Audio' : 'Play Audio (Starts with Spoken Instructions)'}
               aria-label={isPlaying ? 'Pause listening audio' : 'Play listening audio'}
             >
               {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
@@ -929,7 +929,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
               }}
               className="rounded border-stone-600 bg-stone-800 text-red-600 focus:ring-red-500"
             />
-            <span>Spoken IELTS Instructions Intro</span>
+            <span>Spoken Instructions Intro</span>
           </label>
         </div>
 

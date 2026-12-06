@@ -290,7 +290,7 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-2 py-0.5 text-xs font-bold rounded bg-purple-100 text-purple-800">
-              Speaking Practice Interview (IELTS® Format)
+              Speaking Practice Interview
             </span>
             {onOpenExamSelector && (
               <button

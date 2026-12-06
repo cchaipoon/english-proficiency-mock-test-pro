@@ -56,5 +56,7 @@ export function formatExamSetLongLabel(id: number | undefined, track?: ExamTrack
   return `Exam Set #${padTestNumber(safeId)}`;
 }
 
+export const OFFICIAL_IELTS_URL = 'https://www.ielts.org';
+
 export const LEGAL_DISCLAIMER_TEXT =
-  'Disclaimer: IELTS® is a registered trademark of University of Cambridge ESOL, the British Council, and IDP Education Australia. This application is an independent English proficiency practice and simulation tool and is not affiliated with, approved, or endorsed by any official test owner. All band scores and on-device rubric evaluations are unofficial estimates for study purposes only.';
+  'Trademark & Originality Notice: IELTS® is a registered trademark of the British Council, IDP: IELTS Australia, and Cambridge University Press & Assessment. EngMock Pro is an independent self-study application and is not affiliated with, approved, or endorsed by any official test owner. All 1,000 practice sets are original educational works created for self-study preparation for exams such as IELTS®. All band scores and on-device rubric evaluations are unofficial practice estimates and are not official Test Report Forms (TRFs). For official test registration and official preparation materials, visit https://www.ielts.org.';

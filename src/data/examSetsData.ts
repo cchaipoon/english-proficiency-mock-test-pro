@@ -66,11 +66,11 @@ interface RawSetSpec {
 export const RAW_SET_SPECS: RawSetSpec[] = [
   // 1: Existing mock data
   {
-    title: 'Horology, Bio-Drones & Environmental Science',
+    title: 'Optical Atomic Clocks, Bio-Drones & Environmental Science',
     difficulty: 'Standard',
-    topics: ['Mechanical Horology', 'Bio-inspired Robotics', 'Biophilic Architecture', 'Wetland Conservation'],
+    topics: ['Optical Atomic Clocks', 'Bio-inspired Robotics', 'Biophilic Architecture', 'Wetland Conservation'],
     listeningTopic: 'Community Arts Registration & Biophilic Architecture',
-    readingTopic: 'Precision Horology, Maritime History & Canopy Micro-Drones',
+    readingTopic: 'Optical Lattice Atomic Clocks, Multilingualism & Canopy Micro-Drones',
     writingTopic: 'European Renewable Energy Generation Trends (2015-2025)',
     speakingTopic: 'Personal Achievements, Modern Media & Societal Success',
     l1Title: 'Community Center Workshop Registration',
@@ -83,8 +83,8 @@ export const RAW_SET_SPECS: RawSetSpec[] = [
     l3Context: 'Postgraduate tutorial discussing microplastic density separation.',
     l4Title: 'Biophilic Architecture & Urban Well-Being',
     l4Context: 'Academic guest lecture on living green infrastructure.',
-    r1Title: 'The Evolution of Precision Mechanical Horology',
-    r1Subject: 'Origins of mechanical escapements and maritime marine chronometers.',
+    r1Title: 'The Architecture of Optical Lattice Atomic Clocks',
+    r1Subject: 'Laser-trapped optical strontium lattices and frequency combs for precision timekeeping.',
     r2Title: 'Sub-Canopy Robotic Exploration & Bio-Drones',
     r2Subject: 'Micro-aerial vehicles navigating rainforest biomes.',
     r3Title: 'Biophilic Urbanism & Sustainable Megacities',
@@ -467,7 +467,7 @@ function generate500SetCatalog(): RawSetSpec[] {
       theme: 'Renaissance Cartography & Navigational Chronometers',
       disc: 'History of Science',
       r1: 'The Portolan Chart Revolution',
-      r2: 'John Harrison and the H4 Marine Watch',
+      r2: 'Optical Chronometers and Satellite Positioning',
       r3: 'Mercator Distortion in Maritime Empires',
       wPrompt: 'Digital GPS reliance has fundamentally eroded human natural spatial reasoning and orientation skills.',
     },
@@ -1322,7 +1322,7 @@ Global metropolitan centers including Stockholm and Tokyo have incorporated thes
         },
         {
           id: 'B',
-          text: `In laboratory simulations conducted at Oxford and Zurich, organisms exposed to elevated physiological stress displayed a 40 percent increase in chaperone heat-shock proteins within forty-eight hours. This rapid response prevents catastrophic intracellular protein misfolding, maintaining homeostasis under adverse environmental gradients.`,
+          text: `In laboratory simulations conducted at Northbridge and Westford, organisms exposed to elevated physiological stress displayed a 40 percent increase in chaperone heat-shock proteins within forty-eight hours. This rapid response prevents catastrophic intracellular protein misfolding, maintaining homeostasis under adverse environmental gradients.`,
         },
         {
           id: 'C',
@@ -1356,12 +1356,12 @@ Global metropolitan centers including Stockholm and Tokyo have incorporated thes
           type: 'multiple-choice',
           prompt: 'Which two institutions conducted the physiological stress simulations?',
           options: [
-            { id: 'A', text: 'Oxford and Zurich' },
-            { id: 'B', text: 'Harvard and MIT' },
-            { id: 'C', text: 'Northbridge and Westford' },
+            { id: 'A', text: 'Northbridge and Westford' },
+            { id: 'B', text: 'Alderbrook and Halcyon' },
+            { id: 'C', text: 'Crestview and Bellmont' },
           ],
           correctAnswer: 'A',
-          explanation: 'Paragraph B names Oxford and Zurich.',
+          explanation: 'Paragraph B names Northbridge and Westford.',
           targetParagraph: 'B',
         },
         {
@@ -1645,8 +1645,8 @@ Global metropolitan centers including Stockholm and Tokyo have incorporated thes
       type: 'academic_task1_chart',
       prompt: `The chart below illustrates ${spec.w1Title} across five categories between two distinct evaluation intervals.
 
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-Write at least 150 words.`,
+Summarize the chart by highlighting the main trends, key figures, and notable comparisons across the data.
+Minimum length: 150 words.`,
       minimumWords: 150,
       recommendedMinutes: 20,
       chartData: {
@@ -1663,9 +1663,9 @@ Write at least 150 words.`,
       type: 'academic_task2_essay',
       prompt: `${spec.w2Prompt}
 
-Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+Discuss both views and give your own opinion. Support your argument with clear reasoning and specific examples drawn from your reading, study, or everyday experience.
 
-Write at least 250 words.`,
+Minimum length: 250 words.`,
       minimumWords: 250,
       recommendedMinutes: 40,
     },

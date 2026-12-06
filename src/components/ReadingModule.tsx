@@ -242,7 +242,7 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
                 isGT ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-700'
               }`}
             >
-              {isGT ? 'General Training Reading (IELTS® Format)' : 'Academic Reading (IELTS® Format)'}
+              {isGT ? 'General Training Reading Practice' : 'Academic Reading Practice'}
             </span>
             {onOpenExamSelector && (
               <button
@@ -515,7 +515,7 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
                     ? 'bg-blue-50 border-blue-200 text-blue-700'
                     : 'bg-white border-stone-200 text-stone-600 hover:text-stone-900'
                 }`}
-                title="Reading Time Management Guide & Strategies (IELTS® Format)"
+                title="Reading Time Management Guide & Strategies"
               >
                 <Info className="w-4 h-4" />
               </button>
@@ -558,8 +558,8 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
               <span className="flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4 text-blue-700" />
                 {isGT
-                  ? 'General Training Reading Time Management Strategy (IELTS® Format)'
-                  : 'Academic Reading Time Management Strategy (IELTS® Format)'}
+                  ? 'General Training Reading Time Management Strategy'
+                  : 'Academic Reading Time Management Strategy'}
               </span>
               <button
                 type="button"

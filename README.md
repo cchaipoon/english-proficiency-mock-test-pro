@@ -1,6 +1,6 @@
-# English Proficiency Mock Test Pro (IELTS® Format)
+# EngMock Pro — English Proficiency Mock Test
 
-A **100% free, privacy-first, offline-capable** English proficiency mock test platform with **1,000 complete practice sets** (**500 Academic** + **500 General Training**) covering all four modules: **Listening, Reading, Writing, and Speaking**.
+A **100% free, privacy-first, offline-capable** English proficiency mock test platform with **1,000 original practice sets** (**500 Academic** + **500 General Training**) created for self-study preparation for exams such as IELTS®, covering all four modules: **Listening, Reading, Writing, and Speaking**.
 
 Designed for zero-cost static deployment on **GitHub Pages** with **zero backend database**, **zero external API keys**, and **on-device 9-band rubric scoring**.
 
@@ -13,7 +13,7 @@ Designed for zero-cost static deployment on **GitHub Pages** with **zero backend
   - **500 General Training Sets** (`GT #001` – `GT #500`): 4 Listening sections (40 Qs), 3 General Training Reading sections (40 Qs), Formal/Semi-Formal/Informal Letters & Task 2 essays, and 3-part Speaking interviews.
   - Paginated Exam Catalog (40 cards/page, range tabs `001–100` to `401–500`, instant jump `1–1000`, and Random Test Generator).
 - **Realistic Listening Audio Studio**
-  - Starts every section with realistic IELTS®-format pre-listening instructions and question-range cues.
+  - Starts every section with original Practice Announcer pre-listening instructions and question-range cues.
   - Automatically prioritizes natural neural/enhanced system voices and avoids robotic legacy voices.
   - Selectable speaker accent presets (**Auto Mixed**, **British**, **American**, **Australian**) plus per-speaker voice overrides, natural sentence pacing, and playback speed control.
 - **100% On-Device Scoring & Analytics**
@@ -78,15 +78,15 @@ npm run build:pages
 
 ## Support the Project
 
-English Proficiency Mock Test Pro is **100% free forever** with zero ads or paywalls. If it helped your exam preparation, you can optionally support its creator:
+EngMock Pro is **100% free forever** with zero ads or paywalls. If it helped your exam preparation, you can optionally support its creator:
 
 - [Buy Me a Coffee](https://buymeacoffee.com/cchaipoon)
 
 ---
 
-## Legal & Trademark Notice
+## Trademark & Originality Notice
 
-**Disclaimer:** IELTS® is a registered trademark of University of Cambridge ESOL, the British Council, and IDP Education Australia. This application is an independent English proficiency practice and simulation tool and is not affiliated with, approved, or endorsed by any official test owner. All band scores and on-device rubric evaluations are unofficial estimates for study purposes only.
+**Trademark & Originality Notice:** IELTS® is a registered trademark of the British Council, IDP: IELTS Australia, and Cambridge University Press & Assessment. EngMock Pro is an independent self-study application and is not affiliated with, approved, or endorsed by any official test owner. All 1,000 practice sets are original educational works created for self-study preparation for exams such as IELTS®. All band scores and on-device rubric evaluations are unofficial practice estimates and are not official Test Report Forms (TRFs). For official test registration and official preparation materials, visit [https://www.ielts.org](https://www.ielts.org).
 
 - [Privacy Policy](./public/privacy/index.html)
 - [Terms of Use](./public/terms/index.html)

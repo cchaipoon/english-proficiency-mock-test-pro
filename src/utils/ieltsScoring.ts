@@ -95,18 +95,18 @@ export function calculateOverallBandScore(scores: (number | undefined | null)[])
 
 export function getCEFRLevel(bandScore: number): { level: string; descriptor: string; badgeColor: string } {
   if (bandScore >= 8.5) {
-    return { level: 'C2', descriptor: 'Expert User', badgeColor: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' };
+    return { level: 'C2', descriptor: 'Mastery Level', badgeColor: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' };
   }
   if (bandScore >= 7.0) {
-    return { level: 'C1', descriptor: 'Good User', badgeColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20' };
+    return { level: 'C1', descriptor: 'Advanced Proficiency', badgeColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20' };
   }
   if (bandScore >= 5.5) {
-    return { level: 'B2', descriptor: 'Competent User', badgeColor: 'bg-amber-500/10 text-amber-600 border-amber-500/20' };
+    return { level: 'B2', descriptor: 'Upper-Intermediate', badgeColor: 'bg-amber-500/10 text-amber-600 border-amber-500/20' };
   }
   if (bandScore >= 4.0) {
-    return { level: 'B1', descriptor: 'Modest User', badgeColor: 'bg-orange-500/10 text-orange-600 border-orange-500/20' };
+    return { level: 'B1', descriptor: 'Intermediate', badgeColor: 'bg-orange-500/10 text-orange-600 border-orange-500/20' };
   }
-  return { level: 'A2/Below', descriptor: 'Intermittent User', badgeColor: 'bg-stone-500/10 text-stone-600 border-stone-500/20' };
+  return { level: 'A2/Below', descriptor: 'Foundational Level', badgeColor: 'bg-stone-500/10 text-stone-600 border-stone-500/20' };
 }
 
 export function normalizeAnswer(ans: string | undefined): string {

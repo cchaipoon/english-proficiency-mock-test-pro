@@ -1,5 +1,5 @@
-// IELTS Listening Audio Narration Engine
-// Multi-speaker natural voice synthesis, IELTS pre-listening announcer instructions,
+// English Listening Audio Narration Engine
+// Multi-speaker natural voice synthesis, pre-listening announcer instructions,
 // accent pack switching (British / American / Australian / International / Mixed),
 // and strict speaker role-prefix stripping.
 
@@ -59,7 +59,7 @@ export interface DialogueLine {
   genderHint: 'female' | 'male' | 'unknown';
   text: string; // Clean spoken text with NO speaker label or role prefix!
   wordCount: number;
-  isInstruction?: boolean; // True for Test Announcer IELTS listening instructions
+  isInstruction?: boolean; // True for Practice Announcer pre-listening instructions
 }
 
 export interface SpeakerVoiceConfig {
@@ -298,9 +298,9 @@ export function getRankedEnglishVoices(availableVoices: SpeechSynthesisVoice[]):
 }
 
 /**
- * Build the IELTS-format Listening Test spoken & visual instructions for a section.
- * Section 1 always begins with the full IELTS Listening Test overview instructions;
- * Sections 2-4 begin with their section-specific announcer guidance.
+ * Build original pre-listening spoken & visual instructions for a section.
+ * Section 1 begins with a four-part practice overview; Sections 2-4 begin with
+ * concise section-specific preview guidance.
  */
 export function buildSectionInstructionLines(section: {
   id: number;
@@ -316,40 +316,40 @@ export function buildSectionInstructionLines(section: {
 
   if (section.id === 1) {
     const overviewText =
-      'Welcome to the IELTS format Listening Practice Test. You will hear a number of different recordings, and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions, and you will have a chance to check your work. All the recordings will be played once only. The test is in four sections.';
+      'Welcome to your four-part English Listening Practice session. You are about to listen to four audio segments and answer forty questions based on what you hear. Before each recording starts, take a brief moment to review the upcoming prompts, and verify your entries when it finishes. Under timed practice conditions, each audio track plays a single time.';
     lines.push({
       id: -2,
-      speaker: 'Test Announcer',
+      speaker: 'Practice Announcer',
       speakerKey: 'announcer',
-      roleName: 'Test Announcer',
+      roleName: 'Practice Announcer',
       genderHint: 'female',
       text: overviewText,
       wordCount: overviewText.split(/\s+/).filter(Boolean).length,
       isInstruction: true,
     });
 
-    const sec1Text = `Now turn to Section 1. ${
+    const sec1Text = `Let us begin Section 1. ${
       cleanContext ? `${cleanContext}. ` : ''
-    }First, you have some time to look at questions ${firstQ} to ${lastQ}. Now listen carefully and answer questions ${firstQ} to ${lastQ}.`;
+    }Take a moment to preview questions ${firstQ} through ${lastQ}, then listen closely and enter your answers as the dialogue plays.`;
     lines.push({
       id: -1,
-      speaker: 'Test Announcer',
+      speaker: 'Practice Announcer',
       speakerKey: 'announcer',
-      roleName: 'Test Announcer',
+      roleName: 'Practice Announcer',
       genderHint: 'female',
       text: sec1Text,
       wordCount: sec1Text.split(/\s+/).filter(Boolean).length,
       isInstruction: true,
     });
   } else {
-    const secText = `Now turn to Section ${section.id}. ${
+    const secText = `Moving on to Section ${section.id}. ${
       cleanContext ? `${cleanContext}. ` : ''
-    }First, you have some time to look at questions ${firstQ} to ${lastQ}. Now listen carefully and answer questions ${firstQ} to ${lastQ}.`;
+    }Preview questions ${firstQ} through ${lastQ} now, then listen carefully and record your responses as the recording plays.`;
     lines.push({
       id: -1,
-      speaker: 'Test Announcer',
+      speaker: 'Practice Announcer',
       speakerKey: 'announcer',
-      roleName: 'Test Announcer',
+      roleName: 'Practice Announcer',
       genderHint: 'female',
       text: secText,
       wordCount: secText.split(/\s+/).filter(Boolean).length,
@@ -451,7 +451,7 @@ export function cleanSpokenText(rawText: string): string {
 }
 
 /**
- * Parse an IELTS listening transcript into dialogue lines with speaker roles cleanly separated.
+ * Parse a listening transcript into dialogue lines with speaker roles cleanly separated.
  * Spoken text will NEVER contain speaker roles (such as "Operator:", "Coordinator:", "Liam:").
  */
 export function parseTranscriptDialogue(transcript: string): {
@@ -650,7 +650,7 @@ function resolveEffectiveAccents(
 }
 
 /**
- * Pick the best natural voice for the IELTS Test Announcer (prefers calm British/clear neural voice).
+ * Pick the best natural voice for the Practice Announcer (prefers calm British/clear neural voice).
  */
 export function selectAnnouncerVoiceConfig(
   availableVoices: SpeechSynthesisVoice[],
@@ -672,7 +672,7 @@ export function selectAnnouncerVoiceConfig(
         ? 'Australian'
         : 'British';
 
-    // Prefer a neural/enhanced voice matching the accent preset (or clearest British exam announcer)
+    // Prefer a neural/enhanced voice matching the accent preset (or clearest British announcer)
     chosen =
       ranked.find((r) => voiceMatchesAccent(r.voice, preferredHint) && r.qualityScore >= 50) ||
       ranked.find((r) => voiceMatchesAccent(r.voice, 'British') && r.qualityScore >= 50) ||
@@ -682,12 +682,12 @@ export function selectAnnouncerVoiceConfig(
 
   return {
     speakerKey: 'announcer',
-    displayName: 'Test Announcer',
+    displayName: 'Practice Announcer',
     voice: chosen?.voice || null,
     voiceName: chosen ? chosen.cleanLabel : 'Default Voice',
     qualityTier: chosen?.qualityTier || 'standard',
     pitch: 1.0, // Keep announcer completely natural — no robotic pitch shift
-    rateFactor: 0.95, // Calm, clear IELTS examiner pacing
+    rateFactor: 0.95, // Calm, clear announcer pacing
     genderHint: chosen?.gender || 'female',
     accentLabel: chosen?.accentGroup || (accentPreset === 'american' ? 'American (US)' : 'British (UK)'),
     colorScheme: ANNOUNCER_COLOR_SCHEME,
