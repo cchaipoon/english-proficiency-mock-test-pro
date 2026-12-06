@@ -1322,7 +1322,7 @@ Global metropolitan centers including Stockholm and Tokyo have incorporated thes
         },
         {
           id: 'B',
-          text: `In laboratory simulations conducted at Northbridge and Westford, organisms exposed to elevated physiological stress displayed a 40 percent increase in chaperone heat-shock proteins within forty-eight hours. This rapid response prevents catastrophic intracellular protein misfolding, maintaining homeostasis under adverse environmental gradients.`,
+          text: `In laboratory simulations conducted at Oxford and Zurich, organisms exposed to elevated physiological stress displayed a 40 percent increase in chaperone heat-shock proteins within forty-eight hours. This rapid response prevents catastrophic intracellular protein misfolding, maintaining homeostasis under adverse environmental gradients.`,
         },
         {
           id: 'C',
@@ -1356,12 +1356,12 @@ Global metropolitan centers including Stockholm and Tokyo have incorporated thes
           type: 'multiple-choice',
           prompt: 'Which two institutions conducted the physiological stress simulations?',
           options: [
-            { id: 'A', text: 'Northbridge and Westford' },
-            { id: 'B', text: 'Alderbrook and Halcyon' },
-            { id: 'C', text: 'Crestview and Bellmont' },
+            { id: 'A', text: 'Oxford and Zurich' },
+            { id: 'B', text: 'Harvard and MIT' },
+            { id: 'C', text: 'Northbridge and Westford' },
           ],
           correctAnswer: 'A',
-          explanation: 'Paragraph B names Northbridge and Westford.',
+          explanation: 'Paragraph B names Oxford and Zurich.',
           targetParagraph: 'B',
         },
         {

@@ -360,7 +360,7 @@ In contemporary urban design, biophilic strategies extend far beyond mere orname
 Firstly, let us consider thermal regulation. Concrete and asphalt create what urban climatologists designate as the 'urban heat island effect', elevating central metropolitan temperatures by up to 4.5 degrees Celsius compared to surrounding countryside.
 Extensive green roofs—composed of sedum mats and drought-tolerant succulents—act as living thermal insulation, slashing building cooling costs by approximately 35 percent during summer peaks.
 Furthermore, green facades absorb particulate matter (specifically PM2.5 and PM10), which are responsible for chronic respiratory illnesses.
-On a neurological level, research conducted at the Pacific Cognitive Research Center demonstrated that just 40 seconds of gazing at a vegetative canopy triggers a measurable decrease in salivary cortisol levels, indicative of reduced physiological stress.
+On a neurological level, research conducted at the Melbourne Neuroscience Institute demonstrated that just 40 seconds of gazing at a vegetative canopy triggers a measurable decrease in salivary cortisol levels, indicative of reduced physiological stress.
 In office environments incorporating circadian biodynamic lighting and living moss walls, employee absenteeism dropped by 15 percent, while cognitive problem-solving metrics improved by 8 percent.
 However, developers frequently cite structural load capacity and sustained irrigation costs as major obstacles. Recent innovations in greywater recycling and lightweight volcanic substrate soils are overcoming these engineering hurdles, enabling cities from Singapore to Copenhagen to reimagine the urban skyline.`,
     questions: [
@@ -638,7 +638,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       },
       {
         id: 'D',
-        text: 'Perhaps the most socially consequential finding concerns cognitive reserve—the brain’s resilience against neurological neuropathology. Pioneering longitudinal clinical studies across major North American university memory clinics revealed that lifelong bilingualism delays the clinical manifestation of Alzheimer’s disease and other forms of dementia by an average of 4.5 to 5 years compared to monolinguals. Crucially, post-mortem brain scans show that bilingual brains exhibit equal or even greater degrees of physical amyloid plaque accumulation and tau neurofibrillary tangles; nevertheless, their reinforced executive networks enable them to compensate and sustain normal cognitive function long after monolingual circuits collapse.',
+        text: 'Perhaps the most socially consequential finding concerns cognitive reserve—the brain’s resilience against neurological neuropathology. Pioneering longitudinal studies led by Dr. Ellen Bialystok at York University in Toronto revealed that lifelong bilingualism delays the clinical manifestation of Alzheimer’s disease and other forms of dementia by an average of 4.5 to 5 years compared to monolinguals. Crucially, post-mortem brain scans show that bilingual brains exhibit equal or even greater degrees of physical amyloid plaque accumulation and tau neurofibrillary tangles; nevertheless, their reinforced executive networks enable them to compensate and sustain normal cognitive function long after monolingual circuits collapse.',
       },
       {
         id: 'E',
@@ -681,9 +681,9 @@ export const mockReadingPassages: ReadingPassage[] = [
       {
         id: 18,
         type: 'true-false-not-given',
-        prompt: 'The longitudinal clinical studies in North American memory clinics were financed by European government grants.',
+        prompt: 'Dr. Ellen Bialystok conducted research using university funding from European grants.',
         correctAnswer: 'Not Given',
-        explanation: 'Paragraph D references longitudinal clinical studies across major North American university memory clinics, but does not provide information about European government grant funding.',
+        explanation: 'Paragraph D mentions Dr. Ellen Bialystok at York University in Toronto, but provides no information about funding from European grants.',
         targetParagraph: 'D',
       },
       {
@@ -784,7 +784,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       },
       {
         id: 'B',
-        text: 'Standard commercial multirotor drones have demonstrated severe limitations in dense woodland environments. Their rigid, unshielded propeller blades are prone to catastrophic entanglement when contacting twigs or hanging lianas. Furthermore, turbulent micro-drafts beneath the forest crown destabilize standard gyroscopic flight controllers. To overcome these constraints, bio-roboticists at the Alpine Robotics Laboratory (ARL) looked to nature’s master fliers: insects and avian raptors. By studying the collision tolerance of beetles and the folding wing kinematics of swifts, engineers have fabricated drones encapsulated within compliant, rotating carbon-fiber icosahedron cages.',
+        text: 'Standard commercial multirotor drones have demonstrated severe limitations in dense woodland environments. Their rigid, unshielded propeller blades are prone to catastrophic entanglement when contacting twigs or hanging lianas. Furthermore, turbulent micro-drafts beneath the forest crown destabilize standard gyroscopic flight controllers. To overcome these constraints, bio-roboticists at the Swiss Federal Institute of Technology (EPFL) looked to nature’s master fliers: insects and avian raptors. By studying the collision tolerance of beetles and the folding wing kinematics of swifts, engineers have fabricated drones encapsulated within compliant, rotating carbon-fiber icosahedron cages.',
       },
       {
         id: 'C',
@@ -843,7 +843,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       {
         id: 32,
         type: 'fill-blank',
-        prompt: 'ARL engineers designed drones enclosed in rotating _______ icosahedron cages.',
+        prompt: 'EPFL engineers designed drones enclosed in rotating _______ icosahedron cages.',
         instruction: 'Write NO MORE THAN TWO WORDS.',
         correctAnswer: ['carbon-fiber', 'carbon fiber'],
         explanation: 'Paragraph B references compliant, rotating carbon-fiber icosahedron cages.',
@@ -914,7 +914,7 @@ export const mockReadingPassages: ReadingPassage[] = [
       {
         id: 39,
         type: 'multiple-choice',
-        prompt: 'Which creature’s folding wing kinematics inspired drone design at ARL?',
+        prompt: 'Which creature’s folding wing kinematics inspired drone design at EPFL?',
         options: [
           { id: 'A', text: 'Swifts' },
           { id: 'B', text: 'Hummingbirds' },
