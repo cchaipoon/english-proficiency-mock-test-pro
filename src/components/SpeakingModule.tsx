@@ -121,7 +121,7 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
       if (mediaStreamRef.current) {
         mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       }
-      Object.values(recordedAudioUrlsRef.current).forEach((url) => {
+      (Object.values(recordedAudioUrlsRef.current) as string[]).forEach((url) => {
         try {
           URL.revokeObjectURL(url);
         } catch {
