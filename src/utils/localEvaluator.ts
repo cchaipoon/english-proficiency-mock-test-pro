@@ -467,6 +467,7 @@ export function evaluateWritingLocally(input: LocalWritingEvaluationInput): Writ
   const {
     taskType = 'task1',
     testType = 'Academic',
+    promptText,
     essay = '',
     letterStyle,
     letterBulletPoints = [],
