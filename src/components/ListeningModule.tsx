@@ -20,6 +20,7 @@ import {
   Sparkles,
   ChevronDown,
   ChevronUp,
+  BookmarkPlus,
 } from 'lucide-react';
 import { mockListeningSections } from '../data/mockData';
 import { ListeningSection } from '../types';
@@ -50,6 +51,14 @@ interface ListeningModuleProps {
   onSaveAnswers?: (answers: Record<number, string>) => void;
   onResetSection?: () => void;
   onOpenResetModal?: () => void;
+  onSaveVocabCard?: (input: {
+    term: string;
+    source: 'listening' | 'reading' | 'writing' | 'speaking' | 'manual';
+    promptContext?: string;
+    correctionOrUpgrade?: string;
+    explanation?: string;
+    examSetId?: number;
+  }) => void;
 }
 
 const VALID_ACCENT_PRESETS = new Set<AccentPreset>([
@@ -80,6 +89,7 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
   onSaveAnswers,
   onResetSection,
   onOpenResetModal,
+  onSaveVocabCard,
 }) => {
   const activeSections = sections || mockListeningSections;
   const formattedSetBadge = formatExamSetBadge(examSetId, track);
@@ -284,12 +294,14 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
     checkAnswerCorrectness(userAnswers[q.id], q.correctAnswer)
   ).length;
   const currentBand = calculateListeningBandScore(correctCount);
+  const hasAnyAnswer = Object.keys(userAnswers).some((k) => (userAnswers[Number(k)] || '').trim().length > 0);
+  const [savedCardIds, setSavedCardIds] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    if (Object.keys(userAnswers).length > 0 || isTestSubmitted) {
+    if (hasAnyAnswer || isTestSubmitted) {
       onUpdateScore(currentBand, correctCount);
     }
-  }, [correctCount, currentBand, onUpdateScore, userAnswers, isTestSubmitted]);
+  }, [correctCount, currentBand, onUpdateScore, hasAnyAnswer, isTestSubmitted]);
 
   // Stop SpeechSynthesis narration completely
   const stopAudio = () => {
@@ -617,32 +629,32 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
         </div>
 
         {/* Real-time Band Score Card */}
-        <div className="flex items-center gap-4 bg-stone-50 p-3 rounded-xl border border-stone-200 self-start md:self-auto flex-wrap">
+        <div className="flex items-center gap-3 sm:gap-4 bg-stone-50 p-3 rounded-xl border border-stone-200 w-full md:w-auto flex-wrap">
           <div className="text-center">
             <div className="text-xs text-stone-500 font-medium">Listening Band</div>
             <div className="text-2xl font-black text-red-600 tabular-nums">
-              {currentBand.toFixed(1)}
+              {hasAnyAnswer || isTestSubmitted ? currentBand.toFixed(1) : '--'}
             </div>
           </div>
-          <div className="h-8 w-px bg-stone-200" />
+          <div className="h-8 w-px bg-stone-200 hidden sm:block" />
           <div className="text-center">
             <div className="text-xs text-stone-500 font-medium">Correct</div>
             <div className="text-lg font-bold text-stone-900 tabular-nums">
               {correctCount} / {totalQuestions}
             </div>
           </div>
-          <div className="h-8 w-px bg-stone-200" />
+          <div className="h-8 w-px bg-stone-200 hidden sm:block" />
           <button
             type="button"
             onClick={() => setInstantFeedbackMode(!instantFeedbackMode)}
             className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer ${
               instantFeedbackMode
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-stone-100 text-stone-700 border-stone-200'
+                : 'bg-stone-900 text-white border-stone-900'
             }`}
-            title="Toggle instant answer checking or standard exam mode"
+            title="Toggle instant answer checking or Real Exam Mode (hides answers until submitted)"
           >
-            {instantFeedbackMode ? 'Instant Feedback ON' : 'Exam Mode (Hidden)'}
+            {instantFeedbackMode ? 'Instant Feedback ON' : 'Real Exam Mode'}
           </button>
           <button
             type="button"
@@ -839,7 +851,18 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
                 <button
                   key={speed}
                   type="button"
-                  onClick={() => setPlaybackSpeed(speed)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    playbackSpeedRef.current = speed;
+                    setPlaybackSpeed(speed);
+                    if (!isPlayingRef.current && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                      try {
+                        window.speechSynthesis.cancel();
+                      } catch {
+                        // ignore
+                      }
+                    }
+                  }}
                   className={`px-2 py-1 rounded font-mono font-semibold transition-colors cursor-pointer ${
                     playbackSpeed === speed
                       ? 'bg-red-600 text-white'
@@ -1382,6 +1405,31 @@ export const ListeningModule: React.FC<ListeningModuleProps> = ({
                         <span className="font-semibold text-stone-700">Audio context:</span>{' '}
                         {q.explanation}
                       </p>
+                    )}
+                    {!isCorrect && onSaveVocabCard && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const answerText = Array.isArray(q.correctAnswer)
+                            ? q.correctAnswer[0]
+                            : q.correctAnswer;
+                          onSaveVocabCard({
+                            term: String(answerText),
+                            source: 'listening',
+                            promptContext: q.prompt,
+                            correctionOrUpgrade: userAnswer
+                              ? `Your answer: "${userAnswer}" → Correct: "${answerText}"`
+                              : `Correct answer: "${answerText}"`,
+                            explanation: q.explanation,
+                            examSetId,
+                          });
+                          setSavedCardIds((prev) => ({ ...prev, [q.id]: true }));
+                        }}
+                        className="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-md border border-stone-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-stone-700 text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <BookmarkPlus className="w-3 h-3 text-amber-600" />
+                        <span>{savedCardIds[q.id] ? 'Saved to Vocab Deck' : 'Save to Vocab Deck'}</span>
+                      </button>
                     )}
                   </div>
                 )}

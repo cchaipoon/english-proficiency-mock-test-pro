@@ -1,4 +1,4 @@
-import { ExamSetState, TestAttemptRecord, UserTargetScores } from '../types';
+import { ExamSetState, TestAttemptRecord, UserTargetScores, VocabFlashcard } from '../types';
 import { TOTAL_SET_COUNT, clampExamSetId } from '../config/examCatalogConfig';
 
 export const DEFAULT_TARGET_SCORES: UserTargetScores = {
@@ -243,6 +243,7 @@ function sanitizeAttemptsArray(parsed: unknown): TestAttemptRecord[] {
     });
     if (results.length >= 500) break;
   }
+  results.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
   return results;
 }
 
@@ -278,18 +279,20 @@ export interface ProgressBackupData {
   examSetStates: Record<number, ExamSetState>;
   targetScores: UserTargetScores;
   attempts: TestAttemptRecord[];
+  vocabCards?: VocabFlashcard[];
 }
 
 export function exportProgressBackupJson(data: ProgressBackupData): string {
   return JSON.stringify(
     {
-      schemaVersion: 2,
+      schemaVersion: 3,
       app: 'EngMockPro',
       exportedAt: new Date().toISOString(),
       selectedExamSetId: clampExamSetId(data.selectedExamSetId),
       targetScores: sanitizeTargetScoresObject(data.targetScores),
       attempts: sanitizeAttemptsArray(data.attempts),
       examSetStates: sanitizeExamStatesObject(data.examSetStates),
+      vocabCards: Array.isArray(data.vocabCards) ? data.vocabCards.slice(0, 400) : [],
     },
     null,
     2
@@ -332,6 +335,17 @@ export function parseProgressBackupJson(
       examSetStates: sanitizeExamStatesObject(parsed.examSetStates),
       targetScores: sanitizeTargetScoresObject(parsed.targetScores),
       attempts: sanitizeAttemptsArray(parsed.attempts),
+      vocabCards: Array.isArray(parsed.vocabCards)
+        ? (parsed.vocabCards
+            .filter(
+              (c): c is VocabFlashcard =>
+                isPlainObject(c) &&
+                typeof c.id === 'string' &&
+                typeof c.term === 'string' &&
+                typeof c.nextReviewAt === 'string'
+            )
+            .slice(0, 400) as VocabFlashcard[])
+        : undefined,
     },
   };
 }

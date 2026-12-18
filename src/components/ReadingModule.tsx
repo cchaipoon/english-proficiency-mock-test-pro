@@ -18,6 +18,9 @@ import {
   Pause,
   AlertTriangle,
   Info,
+  BookmarkPlus,
+  StickyNote,
+  Eraser,
 } from 'lucide-react';
 import { mockReadingPassages } from '../data/mockData';
 import { ReadingPassage } from '../types';
@@ -35,6 +38,14 @@ interface ReadingModuleProps {
   onSaveAnswers?: (answers: Record<number, string>) => void;
   onResetSection?: () => void;
   onOpenResetModal?: () => void;
+  onSaveVocabCard?: (input: {
+    term: string;
+    source: 'listening' | 'reading' | 'writing' | 'speaking' | 'manual';
+    promptContext?: string;
+    correctionOrUpgrade?: string;
+    explanation?: string;
+    examSetId?: number;
+  }) => void;
 }
 
 export const ReadingModule: React.FC<ReadingModuleProps> = ({
@@ -48,6 +59,7 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
   onSaveAnswers,
   onResetSection,
   onOpenResetModal,
+  onSaveVocabCard,
 }) => {
   const activePassages = passages || mockReadingPassages;
   const [currentPassageIndex, setCurrentPassageIndex] = useState<number>(0);
@@ -58,6 +70,23 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
   const [activeHighlightColor, setActiveHighlightColor] = useState<'yellow' | 'green' | null>(null);
   const [instantFeedbackMode, setInstantFeedbackMode] = useState<boolean>(true);
   const [showQuestionPalette, setShowQuestionPalette] = useState<boolean>(false);
+  const [savedCardIds, setSavedCardIds] = useState<Record<number, boolean>>({});
+  const [showScratchpad, setShowScratchpad] = useState<boolean>(false);
+  const [highlightPhrases, setHighlightPhrases] = useState<Array<{ text: string; color: 'yellow' | 'green' }>>(() => {
+    try {
+      const raw = localStorage.getItem(`engmock_highlights_${examSetId}`);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [scratchpadNote, setScratchpadNote] = useState<string>(() => {
+    try {
+      return localStorage.getItem(`engmock_scratchpad_${examSetId}`) || '';
+    } catch {
+      return '';
+    }
+  });
 
   // Per-Passage Timer State
   const [passageTimes, setPassageTimes] = useState<Record<number, number>>({ 0: 0, 1: 0, 2: 0 });
@@ -77,6 +106,14 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
       setCurrentPassageIndex(0);
       setPassageTimes({ 0: 0, 1: 0, 2: 0 });
       setIsTimerRunning(false);
+      try {
+        const rawH = localStorage.getItem(`engmock_highlights_${examSetId}`);
+        setHighlightPhrases(rawH ? JSON.parse(rawH) : []);
+        setScratchpadNote(localStorage.getItem(`engmock_scratchpad_${examSetId}`) || '');
+      } catch {
+        setHighlightPhrases([]);
+        setScratchpadNote('');
+      }
     }
   }, [examSetId, savedAnswers]);
 
@@ -128,12 +165,108 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
     isGT ? 'General Training' : 'Academic'
   );
 
+  const hasAnyAnswer = Object.keys(userAnswers).some((k) => (userAnswers[Number(k)] || '').trim().length > 0);
+
   useEffect(() => {
     // Only update score if there are answered questions or test is submitted
-    if (Object.keys(userAnswers).length > 0 || isTestSubmitted) {
+    if (hasAnyAnswer || isTestSubmitted) {
       onUpdateScore(currentBand, correctCount);
     }
-  }, [correctCount, currentBand, onUpdateScore, userAnswers, isTestSubmitted]);
+  }, [correctCount, currentBand, onUpdateScore, hasAnyAnswer, isTestSubmitted]);
+
+  const handleHighlightSelection = (color: 'yellow' | 'green') => {
+    const sel = typeof window !== 'undefined' ? window.getSelection()?.toString().trim() : '';
+    if (!sel || sel.length < 2) {
+      setActiveHighlightColor((prev) => (prev === color ? null : color));
+      return;
+    }
+    const snippet = sel.slice(0, 120);
+    setHighlightPhrases((prev) => {
+      if (prev.some((p) => p.text.toLowerCase() === snippet.toLowerCase())) return prev;
+      const next = [...prev, { text: snippet, color }].slice(-30);
+      try {
+        localStorage.setItem(`engmock_highlights_${examSetId}`, JSON.stringify(next));
+      } catch {
+        // ignore quota errors
+      }
+      return next;
+    });
+    try {
+      window.getSelection()?.removeAllRanges();
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleClearHighlights = () => {
+    setHighlightPhrases([]);
+    setActiveHighlightColor(null);
+    try {
+      localStorage.removeItem(`engmock_highlights_${examSetId}`);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleScratchpadChange = (val: string) => {
+    const capped = val.slice(0, 4000);
+    setScratchpadNote(capped);
+    try {
+      localStorage.setItem(`engmock_scratchpad_${examSetId}`, capped);
+    } catch {
+      // ignore
+    }
+  };
+
+  const renderHighlightedText = (text: string) => {
+    if (highlightPhrases.length === 0) return text;
+    let parts: Array<{ text: string; color?: 'yellow' | 'green' }> = [{ text }];
+    for (const h of highlightPhrases) {
+      const nextParts: Array<{ text: string; color?: 'yellow' | 'green' }> = [];
+      const needle = h.text.toLowerCase();
+      for (const part of parts) {
+        if (part.color) {
+          nextParts.push(part);
+          continue;
+        }
+        const lower = part.text.toLowerCase();
+        let idx = 0;
+        let matchIdx = lower.indexOf(needle, idx);
+        if (matchIdx === -1) {
+          nextParts.push(part);
+          continue;
+        }
+        while (matchIdx !== -1) {
+          if (matchIdx > idx) {
+            nextParts.push({ text: part.text.slice(idx, matchIdx) });
+          }
+          nextParts.push({ text: part.text.slice(matchIdx, matchIdx + h.text.length), color: h.color });
+          idx = matchIdx + h.text.length;
+          matchIdx = lower.indexOf(needle, idx);
+        }
+        if (idx < part.text.length) {
+          nextParts.push({ text: part.text.slice(idx) });
+        }
+      }
+      parts = nextParts;
+    }
+    return parts.map((part, i) =>
+      part.color ? (
+        <mark
+          key={i}
+          className={
+            part.color === 'yellow'
+              ? 'bg-amber-200/90 text-stone-900 rounded px-0.5'
+              : 'bg-emerald-200/90 text-stone-900 rounded px-0.5'
+          }
+        >
+          {part.text}
+        </mark>
+      ) : (
+        <React.Fragment key={i}>{part.text}</React.Fragment>
+      )
+    );
+  };
 
   // Granular Reset for this Reading section
   const handleResetSection = () => {
@@ -268,31 +401,32 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
         </div>
 
         {/* Real-time Band Score Card */}
-        <div className="flex items-center gap-4 bg-stone-50 p-3 rounded-xl border border-stone-200 self-start md:self-auto">
-          <div className="text-center">
-            <div className="text-xs text-stone-500 font-medium">Reading Band</div>
-            <div className="text-2xl font-black text-blue-600">
-              {currentBand.toFixed(1)}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 bg-stone-50 p-3 rounded-xl border border-stone-200 w-full md:w-auto">
+          <div className="text-center min-w-[64px]">
+            <div className="text-[11px] sm:text-xs text-stone-500 font-medium">Reading Band</div>
+            <div className="text-xl sm:text-2xl font-black text-blue-600 tabular-nums">
+              {hasAnyAnswer || isTestSubmitted ? currentBand.toFixed(1) : '--'}
             </div>
           </div>
-          <div className="h-8 w-px bg-stone-200" />
-          <div className="text-center">
-            <div className="text-xs text-stone-500 font-medium">Correct</div>
-            <div className="text-lg font-bold text-stone-900">
+          <div className="h-8 w-px bg-stone-200 hidden sm:block" />
+          <div className="text-center min-w-[56px]">
+            <div className="text-[11px] sm:text-xs text-stone-500 font-medium">Correct</div>
+            <div className="text-base sm:text-lg font-bold text-stone-900 tabular-nums">
               {correctCount} / {totalQuestions}
             </div>
           </div>
-          <div className="h-8 w-px bg-stone-200" />
+          <div className="h-8 w-px bg-stone-200 hidden sm:block" />
           <button
+            type="button"
             onClick={() => setInstantFeedbackMode(!instantFeedbackMode)}
             className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer ${
               instantFeedbackMode
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-stone-100 text-stone-700 border-stone-200'
+                : 'bg-stone-900 text-white border-stone-900'
             }`}
-            title="Toggle instant answer checking or standard exam mode"
+            title="Real Exam Mode hides paragraph hints and instant answer checking until submission"
           >
-            {instantFeedbackMode ? 'Instant Check ON' : 'Exam Mode (Hidden)'}
+            {instantFeedbackMode ? 'Instant Check ON' : 'Real Exam Mode'}
           </button>
           <button
             type="button"
@@ -304,6 +438,7 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
             <span>Reset Section</span>
           </button>
           <button
+            type="button"
             onClick={() => setIsTestSubmitted(!isTestSubmitted)}
             className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
               isTestSubmitted
@@ -765,15 +900,98 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
       {/* Authentic Split-Screen: Passage on Left, Questions on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Reading Passage */}
-        <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-6 lg:max-h-[calc(100vh-210px)] lg:overflow-y-auto lg:sticky lg:top-24 scrollbar-thin">
-          <div className="border-b border-stone-200 pb-3">
-            <h2 className="text-lg font-bold text-stone-900">{cleanPassageTitle}</h2>
-            {currentPassage.subtitle && (
-              <p className="text-xs text-stone-500 mt-1 italic">{currentPassage.subtitle}</p>
+        <div className="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm space-y-4 lg:max-h-[calc(100vh-210px)] lg:overflow-y-auto lg:sticky lg:top-24 scrollbar-thin">
+          <div className="border-b border-stone-200 pb-3 space-y-2.5">
+            <div>
+              <h2 className="text-lg font-bold text-stone-900">{cleanPassageTitle}</h2>
+              {currentPassage.subtitle && (
+                <p className="text-xs text-stone-500 mt-1 italic">{currentPassage.subtitle}</p>
+              )}
+            </div>
+
+            {/* Highlighting & Scratchpad Toolbar */}
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => handleHighlightSelection('yellow')}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border font-medium cursor-pointer transition-colors ${
+                  activeHighlightColor === 'yellow'
+                    ? 'bg-amber-200 border-amber-400 text-stone-900'
+                    : 'bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100'
+                }`}
+                title="Select text in the passage, then click to highlight in yellow"
+              >
+                <Highlighter className="w-3 h-3" />
+                <span>Highlight</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleHighlightSelection('green')}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border font-medium cursor-pointer transition-colors ${
+                  activeHighlightColor === 'green'
+                    ? 'bg-emerald-200 border-emerald-400 text-stone-900'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-900 hover:bg-emerald-100'
+                }`}
+                title="Select text in the passage, then click to highlight in green"
+              >
+                <Highlighter className="w-3 h-3" />
+                <span>Key Evidence</span>
+              </button>
+              {highlightPhrases.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearHighlights}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-stone-200 bg-white text-stone-600 hover:text-red-600 hover:border-red-200 font-medium cursor-pointer"
+                  title="Clear all saved highlights for this exam set"
+                >
+                  <Eraser className="w-3 h-3" />
+                  <span>Clear ({highlightPhrases.length})</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowScratchpad(!showScratchpad)}
+                className={`ml-auto inline-flex items-center gap-1 px-2 py-1 rounded-md border font-medium cursor-pointer transition-colors ${
+                  showScratchpad
+                    ? 'bg-stone-900 text-white border-stone-900'
+                    : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                }`}
+                title="Toggle personal exam scratchpad notes (saved locally on your device)"
+              >
+                <StickyNote className="w-3 h-3" />
+                <span>Notes{scratchpadNote.trim() ? ' •' : ''}</span>
+              </button>
+            </div>
+
+            {showScratchpad && (
+              <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-2.5 space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-semibold text-amber-900">
+                  <span>Scratchpad Notes (auto-saved on device)</span>
+                  <span>{scratchpadNote.length}/4000</span>
+                </div>
+                <textarea
+                  value={scratchpadNote}
+                  onChange={(e) => handleScratchpadChange(e.target.value)}
+                  rows={3}
+                  placeholder="Jot down keywords, paragraph summaries, or T/F/NG clues..."
+                  className="w-full text-xs bg-white border border-amber-200 rounded-lg p-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"
+                />
+              </div>
             )}
           </div>
 
-          <div className="space-y-4" ref={passageContainerRef}>
+          <div
+            className="space-y-4"
+            ref={passageContainerRef}
+            onMouseUp={() => {
+              if (activeHighlightColor) {
+                const sel = typeof window !== 'undefined' ? window.getSelection()?.toString().trim() : '';
+                if (sel && sel.length >= 2) {
+                  handleHighlightSelection(activeHighlightColor);
+                }
+              }
+            }}
+          >
             {currentPassage.paragraphs.map((para) => (
               <div
                 key={para.id}
@@ -785,7 +1003,7 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
                     {para.id}
                   </span>
                   <p className={`text-stone-800 ${getFontSizeClass()} text-justify`}>
-                    {para.text}
+                    {renderHighlightedText(para.text)}
                   </p>
                 </div>
               </div>
@@ -832,7 +1050,7 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
                       <span className="w-6 h-6 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-xs font-bold text-blue-700 shrink-0">
                         {q.id}
                       </span>
-                      {q.targetParagraph && (
+                      {q.targetParagraph && (instantFeedbackMode || isTestSubmitted) && (
                         <button
                           onClick={() => scrollToParagraph(q.targetParagraph!)}
                           className="text-[11px] text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 cursor-pointer"
@@ -1040,6 +1258,31 @@ export const ReadingModule: React.FC<ReadingModuleProps> = ({
                           <span className="font-semibold text-stone-700">Citation & Logic:</span>{' '}
                           {q.explanation}
                         </p>
+                      )}
+                      {!isCorrect && onSaveVocabCard && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const answerText = Array.isArray(q.correctAnswer)
+                              ? q.correctAnswer[0]
+                              : q.correctAnswer;
+                            onSaveVocabCard({
+                              term: String(answerText),
+                              source: 'reading',
+                              promptContext: q.prompt,
+                              correctionOrUpgrade: userAnswer
+                                ? `Your answer: "${userAnswer}" → Correct: "${answerText}"`
+                                : `Correct answer: "${answerText}"`,
+                              explanation: q.explanation,
+                              examSetId,
+                            });
+                            setSavedCardIds((prev) => ({ ...prev, [q.id]: true }));
+                          }}
+                          className="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-md border border-stone-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-stone-700 text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                          <BookmarkPlus className="w-3 h-3 text-amber-600" />
+                          <span>{savedCardIds[q.id] ? 'Saved to Vocab Deck' : 'Save to Vocab Deck'}</span>
+                        </button>
                       )}
                     </div>
                   )}

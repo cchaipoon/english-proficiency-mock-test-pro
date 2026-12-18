@@ -293,10 +293,14 @@ export const BandScoreDashboard: React.FC<BandScoreDashboardProps> = ({
                   <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all duration-500 ${
-                        hasScore && sec.band! >= sec.target ? 'bg-emerald-500' : 'bg-red-500'
+                        !hasScore
+                          ? 'bg-transparent'
+                          : sec.band! >= sec.target
+                          ? 'bg-emerald-500'
+                          : 'bg-red-500'
                       }`}
                       style={{
-                        width: `${hasScore ? Math.min(100, (sec.band! / 9) * 100) : 5}%`,
+                        width: `${hasScore ? Math.min(100, (sec.band! / 9) * 100) : 0}%`,
                       }}
                     />
                   </div>

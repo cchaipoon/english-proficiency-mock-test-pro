@@ -1,4 +1,20 @@
-export type TestModule = 'dashboard' | 'listening' | 'reading' | 'writing' | 'speaking' | 'history';
+export type TestModule = 'dashboard' | 'listening' | 'reading' | 'writing' | 'speaking' | 'vocab' | 'history';
+
+export interface VocabFlashcard {
+  id: string;
+  term: string;
+  source: 'listening' | 'reading' | 'writing' | 'speaking' | 'manual';
+  promptContext?: string;
+  correctionOrUpgrade?: string;
+  explanation?: string;
+  examSetId?: number;
+  intervalDays: number; // Spaced repetition interval
+  easeFactor: number;
+  reps: number;
+  nextReviewAt: string; // ISO date string
+  createdAt: string;
+  lastReviewedAt?: string;
+}
 
 export interface QuestionChoice {
   id: string;

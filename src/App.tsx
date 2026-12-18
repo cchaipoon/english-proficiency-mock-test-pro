@@ -3,7 +3,7 @@ import { Coffee } from 'lucide-react';
 import { Header } from './components/Header';
 import { BandScoreDashboard } from './components/BandScoreDashboard';
 import { OfflineIndicator } from './components/OfflineIndicator';
-import { TestModule, TestAttemptRecord, UserTargetScores, IELTSExamSet, ExamSetState } from './types';
+import { TestModule, TestAttemptRecord, UserTargetScores, IELTSExamSet, ExamSetState, VocabFlashcard } from './types';
 import { calculateOverallBandScore, getCEFRLevel } from './utils/ieltsScoring';
 import { getExamSet } from './data/examSetsData';
 import { getBuyMeACoffeeUrl } from './config/supportConfig';
@@ -24,6 +24,12 @@ import {
   exportProgressBackupJson,
   parseProgressBackupJson,
 } from './utils/progressStorage';
+import {
+  loadVocabCards,
+  saveVocabCards,
+  upsertVocabCard,
+  reviewVocabCard,
+} from './utils/vocabStorage';
 
 const ListeningModule = lazy(() =>
   import('./components/ListeningModule').then((m) => ({ default: m.ListeningModule }))
@@ -39,6 +45,9 @@ const SpeakingModule = lazy(() =>
 );
 const ProgressHistory = lazy(() =>
   import('./components/ProgressHistory').then((m) => ({ default: m.ProgressHistory }))
+);
+const VocabDeckModule = lazy(() =>
+  import('./components/VocabDeckModule').then((m) => ({ default: m.VocabDeckModule }))
 );
 const ExamSetSelectorModal = lazy(() =>
   import('./components/ExamSetSelectorModal').then((m) => ({ default: m.ExamSetSelectorModal }))
@@ -147,6 +156,44 @@ export default function App() {
       return [];
     }
   });
+
+  // Personal Vocabulary & Mistake Flashcard Deck (100% local, zero API cost)
+  const [vocabCards, setVocabCards] = useState<VocabFlashcard[]>(() => loadVocabCards());
+
+  const handleSaveVocabCard = useCallback(
+    (input: {
+      term: string;
+      source: VocabFlashcard['source'];
+      promptContext?: string;
+      correctionOrUpgrade?: string;
+      explanation?: string;
+      examSetId?: number;
+    }) => {
+      setVocabCards((prev) => upsertVocabCard(prev, input));
+    },
+    []
+  );
+
+  const handleReviewVocabCard = useCallback((cardId: string, rating: 'again' | 'good' | 'easy') => {
+    setVocabCards((prev) => {
+      const next = prev.map((c) => (c.id === cardId ? reviewVocabCard(c, rating) : c));
+      saveVocabCards(next);
+      return next;
+    });
+  }, []);
+
+  const handleDeleteVocabCard = useCallback((cardId: string) => {
+    setVocabCards((prev) => {
+      const next = prev.filter((c) => c.id !== cardId);
+      saveVocabCards(next);
+      return next;
+    });
+  }, []);
+
+  const handleClearVocabCards = useCallback(() => {
+    setVocabCards([]);
+    saveVocabCards([]);
+  }, []);
 
   // Calculate overall band whenever any sub-score changes
   useEffect(() => {
@@ -314,7 +361,9 @@ export default function App() {
       },
     ];
 
-    const merged = [...sampleAttempts, ...attempts];
+    const merged = [...sampleAttempts, ...attempts].sort(
+      (a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)
+    );
     setAttempts(merged);
     try {
       localStorage.setItem('ielts_attempt_history', JSON.stringify(merged));
@@ -340,6 +389,7 @@ export default function App() {
       examSetStates,
       targetScores,
       attempts,
+      vocabCards,
     });
     const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -351,7 +401,7 @@ export default function App() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-  }, [selectedExamSetId, examSetStates, targetScores, attempts]);
+  }, [selectedExamSetId, examSetStates, targetScores, attempts, vocabCards]);
 
   // Restore candidate progress backup (.json) with strict schema validation
   const handleImportProgressBackup = useCallback(
@@ -365,12 +415,17 @@ export default function App() {
         examSetStates: nextStates,
         targetScores: nextTargets,
         attempts: nextAttempts,
+        vocabCards: nextVocabCards,
       } = parsed.data;
 
       setSelectedExamSetId(nextSetId);
       setExamSetStates(nextStates);
       setTargetScores(nextTargets);
       setAttempts(nextAttempts);
+      if (nextVocabCards) {
+        setVocabCards(nextVocabCards);
+        saveVocabCards(nextVocabCards);
+      }
       setScores(nextStates[nextSetId]?.scores || {});
       setResetKeys((prev) => ({
         listening: prev.listening + 1,
@@ -425,7 +480,7 @@ export default function App() {
   // Granular Reset of a single module for current exam set
   const handleResetSection = useCallback(
     (module: TestModule) => {
-      if (module === 'dashboard' || module === 'history') return;
+      if (module === 'dashboard' || module === 'history' || module === 'vocab') return;
 
       setResetKeys((prev) => ({
         ...prev,
@@ -500,11 +555,11 @@ export default function App() {
   );
 
   const handleOpenResetModal = (targetModule?: TestModule) => {
-    if (targetModule && targetModule !== 'dashboard' && targetModule !== 'history') {
+    if (targetModule && targetModule !== 'dashboard' && targetModule !== 'history' && targetModule !== 'vocab') {
       setResetModalTarget(targetModule);
     } else {
       setResetModalTarget(
-        activeModule !== 'dashboard' && activeModule !== 'history' ? activeModule : 'reading'
+        activeModule !== 'dashboard' && activeModule !== 'history' && activeModule !== 'vocab' ? activeModule : 'reading'
       );
     }
     setIsResetModalOpen(true);
@@ -637,6 +692,7 @@ export default function App() {
               }
               onResetSection={() => handleResetSection('listening')}
               onOpenResetModal={() => handleOpenResetModal('listening')}
+              onSaveVocabCard={handleSaveVocabCard}
             />
           )}
 
@@ -655,6 +711,7 @@ export default function App() {
               }
               onResetSection={() => handleResetSection('reading')}
               onOpenResetModal={() => handleOpenResetModal('reading')}
+              onSaveVocabCard={handleSaveVocabCard}
             />
           )}
 
@@ -699,6 +756,16 @@ export default function App() {
               }
               onResetSection={() => handleResetSection('speaking')}
               onOpenResetModal={() => handleOpenResetModal('speaking')}
+            />
+          )}
+
+          {activeModule === 'vocab' && (
+            <VocabDeckModule
+              cards={vocabCards}
+              onAddCard={handleSaveVocabCard}
+              onReviewCard={handleReviewVocabCard}
+              onDeleteCard={handleDeleteVocabCard}
+              onClearAllCards={handleClearVocabCards}
             />
           )}
 

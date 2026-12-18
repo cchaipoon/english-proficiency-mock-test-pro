@@ -31,6 +31,85 @@ const MAX_SPEAKING_ITEMS = 30;
 const MAX_SPEAKING_ANSWER_CHARS = 10_000;
 const MAX_BULLET_POINTS = 10;
 
+const STOP_WORDS = new Set([
+  'about', 'above', 'across', 'after', 'again', 'against', 'agree', 'along', 'already', 'always',
+  'among', 'another', 'around', 'because', 'before', 'behind', 'being', 'below', 'between', 'both',
+  'chart', 'charts', 'clear', 'clearly', 'comparisons', 'could', 'data', 'describe', 'different',
+  'disagree', 'discuss', 'distinct', 'during', 'effect', 'either', 'essay', 'evaluation', 'every',
+  'example', 'examples', 'experience', 'explain', 'extent', 'figures', 'first', 'following', 'found',
+  'given', 'graph', 'great', 'highlight', 'highlighting', 'however', 'illustrates', 'important',
+  'include', 'including', 'information', 'intervals', 'issue', 'issues', 'knowledge', 'large',
+  'least', 'length', 'letter', 'level', 'levels', 'little', 'local', 'longer', 'mainly', 'makes',
+  'making', 'many', 'might', 'minimum', 'more', 'most', 'never', 'nothing', 'number', 'often',
+  'opinion', 'other', 'others', 'overall', 'paragraphs', 'particular', 'people', 'perhaps', 'period',
+  'place', 'point', 'points', 'possible', 'problem', 'prompt', 'provide', 'provided', 'rather',
+  'really', 'reason', 'reasons', 'relevant', 'report', 'response', 'right', 'second', 'section',
+  'several', 'should', 'shown', 'shows', 'since', 'small', 'society', 'sometimes', 'state', 'still',
+  'study', 'summarize', 'support', 'table', 'task', 'their', 'there', 'these', 'thing', 'things',
+  'think', 'third', 'those', 'though', 'three', 'through', 'today', 'together', 'topic', 'trends',
+  'under', 'using', 'various', 'views', 'where', 'whereas', 'whether', 'which', 'while', 'within',
+  'without', 'words', 'world', 'would', 'write', 'writing', 'years',
+]);
+
+function extractContentKeywords(text: string): string[] {
+  const tokens = tokenizeWords(text);
+  const seen = new Set<string>();
+  for (const t of tokens) {
+    if (t.length >= 5 && !STOP_WORDS.has(t)) {
+      seen.add(t);
+    }
+  }
+  return Array.from(seen);
+}
+
+function computePromptRelevance(promptText: string | undefined, responseText: string): {
+  checked: boolean;
+  overlapCount: number;
+  promptCount: number;
+  ratio: number;
+  isOffTopic: boolean;
+  isLowOverlap: boolean;
+  missingKeywords: string[];
+} {
+  if (!promptText || !promptText.trim()) {
+    return { checked: false, overlapCount: 0, promptCount: 0, ratio: 1, isOffTopic: false, isLowOverlap: false, missingKeywords: [] };
+  }
+  const promptKeywords = extractContentKeywords(promptText);
+  if (promptKeywords.length < 4) {
+    return { checked: false, overlapCount: 0, promptCount: promptKeywords.length, ratio: 1, isOffTopic: false, isLowOverlap: false, missingKeywords: [] };
+  }
+  const respLower = responseText.toLowerCase();
+  const matched = promptKeywords.filter((kw) => {
+    const stem = kw.length >= 6 ? kw.slice(0, Math.max(5, kw.length - 2)) : kw;
+    return respLower.includes(stem);
+  });
+  const missing = promptKeywords.filter((kw) => !matched.includes(kw)).slice(0, 4);
+  const ratio = matched.length / promptKeywords.length;
+  return {
+    checked: true,
+    overlapCount: matched.length,
+    promptCount: promptKeywords.length,
+    ratio,
+    isOffTopic: matched.length === 0,
+    isLowOverlap: matched.length <= 1 && ratio < 0.15,
+    missingKeywords: missing,
+  };
+}
+
+function findRepeatedContentWords(words: string[], minCount = 3, maxItems = 3): Array<{ word: string; count: number }> {
+  const freq: Record<string, number> = {};
+  for (const w of words) {
+    if (w.length >= 6 && !STOP_WORDS.has(w)) {
+      freq[w] = (freq[w] || 0) + 1;
+    }
+  }
+  return Object.entries(freq)
+    .filter(([, count]) => count >= minCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, maxItems)
+    .map(([word, count]) => ({ word, count }));
+}
+
 function roundToHalfBand(score: number): number {
   const clamped = Math.max(4.0, Math.min(8.5, score));
   return Math.round(clamped * 2) / 2;
@@ -481,6 +560,16 @@ export function evaluateWritingLocally(input: LocalWritingEvaluationInput): Writ
     if (paragraphCount >= 4) taScore += 0.4;
   }
 
+  // Prompt relevance check (catches completely off-topic responses honestly)
+  const relevance = computePromptRelevance(promptText, trimmed);
+  if (relevance.checked) {
+    if (relevance.isOffTopic) {
+      taScore -= 1.8;
+    } else if (relevance.isLowOverlap) {
+      taScore -= 0.8;
+    }
+  }
+
   // 2. Coherence & Cohesion
   const cohesiveHits = COHESIVE_DEVICES.filter((d) => lowerEssay.includes(d)).length;
   let ccScore = 5.5;
@@ -570,32 +659,23 @@ export function evaluateWritingLocally(input: LocalWritingEvaluationInput): Writ
       explanation: v.explanation,
     }));
 
+  const repeatedWords = findRepeatedContentWords(words, 3, 3);
   const vocabularyEnhancements =
     matchedVocab.length > 0
       ? matchedVocab
-      : isGTLetter
-      ? [
-          {
-            originalWordOrPhrase: 'I want you to fix',
-            suggestedUpgrade: 'I would appreciate it if you could rectify / arrange repairs',
-            explanation: 'Use polite, register-appropriate phrasing when requesting action.',
-          },
-          {
-            originalWordOrPhrase: 'tell me soon',
-            suggestedUpgrade: 'please let me know at your earliest convenience',
-            explanation: 'Natural closing expressions boost tone and register in GT letters.',
-          },
-        ]
+      : repeatedWords.length > 0
+      ? repeatedWords.map((r) => ({
+          originalWordOrPhrase: `"${r.word}" (used ${r.count}×)`,
+          suggestedUpgrade: `Paraphrase or alternate synonym for "${r.word}"`,
+          explanation:
+            'Varying repeated content words raises your Lexical Resource score by showing flexible vocabulary range.',
+        }))
       : [
           {
-            originalWordOrPhrase: 'big increase / drop',
-            suggestedUpgrade: 'substantial surge / marked decline',
-            explanation: 'Use precise verb-adverb and adjective-noun collocations for Band 8+.',
-          },
-          {
-            originalWordOrPhrase: 'many people think',
-            suggestedUpgrade: 'a considerable proportion of commentators contend',
-            explanation: 'Replace generic framing with authoritative academic phrasing.',
+            originalWordOrPhrase: 'No cliché/weak phrases detected in your text',
+            suggestedUpgrade: 'Keep adding topic-specific collocations',
+            explanation:
+              'Your response avoided common informal phrasing. Push into Band 8+ by introducing natural idiomatic collocations specific to the prompt.',
           },
         ];
 
@@ -612,7 +692,15 @@ export function evaluateWritingLocally(input: LocalWritingEvaluationInput): Writ
         ];
 
   // Dynamic feedback strings
-  const taskAchievementFeedback = isGTLetter
+  const relevanceWarning = relevance.checked
+    ? relevance.isOffTopic
+      ? ` ⚠️ Off-topic warning: none of the key prompt terms (${relevance.missingKeywords.join(', ')}) appeared in your response. Address the exact prompt topic to avoid a severe Task Achievement/Response penalty.`
+      : relevance.isLowOverlap
+      ? ` Note: very few prompt keywords matched (consider directly addressing: ${relevance.missingKeywords.join(', ')}).`
+      : ''
+    : '';
+
+  const taskAchievementFeedback = (isGTLetter
     ? `Your General Training letter is ${wordCount} words across ${paragraphCount} paragraph(s) (minimum 150 words). ${
         wordCount < 150
           ? `It is currently ${150 - wordCount} words below the 150-word requirement, which limits Task Achievement.`
@@ -652,7 +740,7 @@ export function evaluateWritingLocally(input: LocalWritingEvaluationInput): Writ
         hasConclusion
           ? 'A clear concluding synthesis rounds out the argument.'
           : 'Add a concise concluding paragraph summarizing your central stance.'
-      }`;
+      }`) + relevanceWarning;
 
   const coherenceCohesionFeedback = `Detected ${paragraphCount} paragraph(s) and ${cohesiveHits} distinct cohesive marker(s). ${
     paragraphCount >= 3
@@ -991,19 +1079,21 @@ export function evaluateSpeakingLocally(input: LocalSpeakingEvaluationInput): Sp
       context: u.context,
     }));
 
+  const repeatedSpokenWords = findRepeatedContentWords(words, 3, 3);
   const vocabularyUpgrades =
     matchedUpgrades.length > 0
       ? matchedUpgrades
+      : repeatedSpokenWords.length > 0
+      ? repeatedSpokenWords.map((r) => ({
+          spoken: `"${r.word}" (repeated ${r.count}×)`,
+          recommended: `Try paraphrasing "${r.word}" with a natural synonym`,
+          context: 'Reducing word repetition lifts Lexical Resource in Parts 1–3',
+        }))
       : [
           {
-            spoken: 'I like it a lot',
-            recommended: 'I am particularly fond of / thoroughly fascinated by',
-            context: 'Expressing strong personal affinity in Part 1 or Part 2',
-          },
-          {
-            spoken: 'a big problem',
-            recommended: 'a pressing dilemma / formidable challenge',
-            context: 'Discussing societal or environmental obstacles in Part 3',
+            spoken: 'No weak cliché phrases flagged in your transcript',
+            recommended: 'Continue adding natural idiomatic collocations',
+            context: 'Clean spoken phrasing detected across your submitted answer(s)',
           },
         ];
 

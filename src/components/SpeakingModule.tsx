@@ -94,10 +94,42 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
     }
   };
 
-  // Audio / Speech Recognition
+  // Audio / Speech Recognition & Local Voice Recording (MediaRecorder)
   const [isListening, setIsListening] = useState<boolean>(false);
   const [isExaminerSpeaking, setIsExaminerSpeaking] = useState<boolean>(false);
   const recognitionRef = useRef<any>(null);
+  const [isRecordingAudio, setIsRecordingAudio] = useState<boolean>(false);
+  const [recordedAudioUrls, setRecordedAudioUrls] = useState<Record<string, string>>({});
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordedAudioUrlsRef = useRef<Record<string, string>>({});
+
+  useEffect(() => {
+    recordedAudioUrlsRef.current = recordedAudioUrls;
+  }, [recordedAudioUrls]);
+
+  useEffect(() => {
+    return () => {
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+        try {
+          mediaRecorderRef.current.stop();
+        } catch {
+          // ignore
+        }
+      }
+      if (mediaStreamRef.current) {
+        mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+      }
+      Object.values(recordedAudioUrlsRef.current).forEach((url) => {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          // ignore
+        }
+      });
+    };
+  }, []);
 
   // Part 2 Preparation Timer (60s) and Speaking Timer (120s)
   const [part2PrepTimeSec, setPart2PrepTimeSec] = useState<number>(60);
@@ -132,6 +164,23 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
       recognizer.onerror = (err: any) => {
         console.warn('Speech recognition error:', err);
         setIsListening(false);
+        const code = err?.error || 'unknown';
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          setBannerNotice({
+            type: 'warning',
+            text: 'Microphone access was blocked or denied. Allow microphone permissions in your browser settings, use "Record Voice (Local)" below, or type your transcript directly.',
+          });
+        } else if (code === 'audio-capture') {
+          setBannerNotice({
+            type: 'warning',
+            text: 'No microphone was detected on this device. Connect a mic or type your spoken response in the box below.',
+          });
+        } else if (code !== 'aborted' && code !== 'no-speech') {
+          setBannerNotice({
+            type: 'info',
+            text: `Live speech-to-text encountered an issue (${code}). You can still record locally for self-playback or type your response below.`,
+          });
+        }
       };
 
       recognizer.onend = () => {
@@ -198,9 +247,80 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
         setBannerNotice(null);
         recognitionRef.current.start();
         setIsListening(true);
-      } catch (e) {
+      } catch (e: any) {
         console.error(e);
+        setIsListening(false);
+        setBannerNotice({
+          type: 'warning',
+          text: e?.message || 'Could not start speech recognition. Check microphone permissions or type your response below.',
+        });
       }
+    }
+  };
+
+  // 100% Free On-Device Audio Recording & Self-Playback (MediaRecorder)
+  const toggleLocalAudioRecording = async () => {
+    if (isRecordingAudio) {
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+        mediaRecorderRef.current.stop();
+      }
+      setIsRecordingAudio(false);
+      return;
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setBannerNotice({
+        type: 'info',
+        text: 'Local audio recording (MediaRecorder) is not supported in this browser. Try Chrome, Edge, Firefox, or Safari on HTTPS.',
+      });
+      return;
+    }
+
+    try {
+      setBannerNotice(null);
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaStreamRef.current = stream;
+      audioChunksRef.current = [];
+      const qId = currentQuestion.id;
+      const recorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        const mimeType = recorder.mimeType || 'audio/webm';
+        const blob = new Blob(audioChunksRef.current, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        setRecordedAudioUrls((prev) => {
+          if (prev[qId]) {
+            try {
+              URL.revokeObjectURL(prev[qId]);
+            } catch {
+              // ignore
+            }
+          }
+          return { ...prev, [qId]: url };
+        });
+        stream.getTracks().forEach((t) => t.stop());
+        mediaStreamRef.current = null;
+        setIsRecordingAudio(false);
+      };
+
+      recorder.start();
+      setIsRecordingAudio(true);
+    } catch (err: any) {
+      setIsRecordingAudio(false);
+      setBannerNotice({
+        type: 'warning',
+        text:
+          err?.name === 'NotAllowedError'
+            ? 'Microphone permission denied. Please allow microphone access to record your voice for self-playback.'
+            : 'No usable microphone detected for local recording. You can still type your response below.',
+      });
     }
   };
 
@@ -535,6 +655,20 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
               </div>
 
               <button
+                type="button"
+                onClick={toggleLocalAudioRecording}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                  isRecordingAudio
+                    ? 'bg-amber-500 text-white border-amber-600 animate-pulse'
+                    : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
+                }`}
+                title="Record your voice strictly on this device for self-playback (0 network uploads)"
+              >
+                {isRecordingAudio ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{isRecordingAudio ? 'Stop Recording' : 'Record Voice (Local)'}</span>
+              </button>
+
+              <button
                 onClick={handleEvaluateSpeaking}
                 disabled={isEvaluating}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-700 disabled:opacity-50 transition-colors shadow-sm cursor-pointer"
@@ -550,6 +684,36 @@ export const SpeakingModule: React.FC<SpeakingModuleProps> = ({
                 )}
               </button>
             </div>
+
+            {recordedAudioUrls[currentQuestion.id] && (
+              <div className="bg-purple-50/70 border border-purple-200 rounded-xl p-3 space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-purple-900">
+                  <span>Self-Playback Recording (stored privately in your browser)</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const qId = currentQuestion.id;
+                      setRecordedAudioUrls((prev) => {
+                        if (prev[qId]) {
+                          try {
+                            URL.revokeObjectURL(prev[qId]);
+                          } catch {
+                            // ignore
+                          }
+                        }
+                        const next = { ...prev };
+                        delete next[qId];
+                        return next;
+                      });
+                    }}
+                    className="text-purple-700 hover:text-red-600 underline cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+                <audio controls src={recordedAudioUrls[currentQuestion.id]} className="w-full h-9" />
+              </div>
+            )}
 
             {/* Candidate Response Transcript Canvas */}
             <div className="space-y-1.5">

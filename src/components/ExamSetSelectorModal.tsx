@@ -99,8 +99,21 @@ export const ExamSetSelectorModal: React.FC<ExamSetSelectorModalProps> = ({
         const matchesTopics = set.focusTopics.some((t) => t.toLowerCase().includes(query));
         const matchesVolume = set.volume.toLowerCase().includes(query);
         const matchesTrack = (set.track || '').toLowerCase().includes(query);
+        const matchesSectionTopics =
+          (set.listeningTopic || '').toLowerCase().includes(query) ||
+          (set.readingTopic || '').toLowerCase().includes(query) ||
+          (set.writingTopic || '').toLowerCase().includes(query) ||
+          (set.speakingTopic || '').toLowerCase().includes(query);
 
-        if (!matchesId && !matchesCode && !matchesTitle && !matchesTopics && !matchesVolume && !matchesTrack) {
+        if (
+          !matchesId &&
+          !matchesCode &&
+          !matchesTitle &&
+          !matchesTopics &&
+          !matchesVolume &&
+          !matchesTrack &&
+          !matchesSectionTopics
+        ) {
           return false;
         }
       }
