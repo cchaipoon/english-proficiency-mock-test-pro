@@ -16,8 +16,12 @@ import {
   RefreshCw,
   RotateCcw,
   Mail,
+  Search,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { mockWritingTasks } from '../data/mockData';
+import { VOCAB_COACH_ENTRIES } from '../data/vocabCoachData';
 import { WritingTask, WritingAssessment } from '../types';
 import {
   evaluateWritingLocally,
@@ -66,6 +70,9 @@ export const WritingModule: React.FC<WritingModuleProps> = ({
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
   const [quickFeedback, setQuickFeedback] = useState<string[]>([]);
   const [isQuickFeedbackLoading, setIsQuickFeedbackLoading] = useState<boolean>(false);
+  const [showSynonymHelper, setShowSynonymHelper] = useState<boolean>(false);
+  const [synonymQuery, setSynonymQuery] = useState<string>('');
+  const [copiedWordId, setCopiedWordId] = useState<string | null>(null);
   const [bannerMessage, setBannerMessage] = useState<{
     type: 'error' | 'warning' | 'info';
     text: string;
@@ -679,7 +686,21 @@ In conclusion, while the potential loss of spontaneous social cohesion represent
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSynonymHelper(!showSynonymHelper)}
+                  className={`flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                    showSynonymHelper
+                      ? 'bg-blue-600 text-white border-blue-600'
+                      : 'border-stone-200 text-stone-700 hover:bg-stone-50'
+                  }`}
+                  title="Offline Band 7–9 Synonym & Collocation Helper (zero API cost)"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Synonym Helper</span>
+                </button>
+
                 <button
                   onClick={handleQuickCoaching}
                   disabled={isQuickFeedbackLoading}
@@ -706,6 +727,104 @@ In conclusion, while the potential loss of spontaneous social cohesion represent
                 </button>
               </div>
             </div>
+
+            {/* Offline Synonym & Collocation Helper Drawer */}
+            {showSynonymHelper && (
+              <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-3.5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-bold text-blue-900">
+                    Offline Band 7–9 Synonym &amp; Collocation Helper
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {['go up', 'worse', 'important', 'reduce', 'bad', 'fix'].map((pill) => (
+                      <button
+                        key={pill}
+                        type="button"
+                        onClick={() => setSynonymQuery(pill)}
+                        className="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-[10px] font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
+                      >
+                        {pill}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={synonymQuery}
+                    onChange={(e) => setSynonymQuery(e.target.value)}
+                    placeholder="Type an overused word (e.g. 'go up', 'important', 'make worse', 'tell me soon')..."
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-blue-200 bg-white text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </div>
+
+                <div className="max-h-56 overflow-y-auto space-y-2 pr-1">
+                  {VOCAB_COACH_ENTRIES.filter((entry) => {
+                    const q = synonymQuery.trim().toLowerCase();
+                    if (!q) return entry.modules.includes('Writing');
+                    return (
+                      entry.basicWord.toLowerCase().includes(q) ||
+                      entry.targetWord.toLowerCase().includes(q) ||
+                      entry.synonyms.some((s) => s.toLowerCase().includes(q)) ||
+                      entry.collocations.some((c) => c.toLowerCase().includes(q))
+                    );
+                  })
+                    .slice(0, 6)
+                    .map((entry) => (
+                      <div
+                        key={entry.id}
+                        className="bg-white rounded-lg border border-blue-100 p-2.5 text-xs space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="line-through text-stone-400">{entry.basicWord}</span>
+                            <span className="text-stone-400">→</span>
+                            <span className="font-bold text-stone-900">{entry.targetWord}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">
+                              {entry.synonyms.slice(0, 3).join(', ')}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              try {
+                                navigator.clipboard?.writeText(entry.targetWord);
+                                setCopiedWordId(entry.id);
+                                setTimeout(() => setCopiedWordId(null), 1500);
+                              } catch {
+                                // ignore clipboard restrictions
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-semibold cursor-pointer shrink-0"
+                            title="Copy word"
+                          >
+                            {copiedWordId === entry.id ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-600" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <div className="text-[11px] text-stone-600">
+                          <span className="font-semibold text-stone-700">Collocations:</span>{' '}
+                          {entry.collocations.join(' • ')}
+                        </div>
+                        <div className="text-[11px] text-stone-500 italic">
+                          {entry.howToUse}
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
 
             {/* Essay Textarea */}
             <textarea
